@@ -65,12 +65,18 @@ document.querySelectorAll('.shikon .sector,.shikon .wedge').forEach(function(el)
 });
 zoomBtn.onclick=function(){animateVB([0,0,1000,1000]);zoomBtn.style.display='none';};
 
+var FILLED=['となりの席へ','30分だけ、どうぞ','はじめての持ち物帖','拍手どき','部めぐりすごろく',
+ 'ひとりでも大丈夫','予習は3分','ルールは30秒','今日のひと部','見守り十か条','○×で覚える部',
+ '紫紺かるた','観戦おみくじ','差し入れの前に','行けない日の拍手','シルエット当て','観戦ビンゴ',
+ '次の拍手へ','鑑賞の作法帖','紫紺川柳'];
 var rouletteBtn=document.getElementById('shikon-roulette'), spinning=false;
 rouletteBtn.onclick=function(){
   if(spinning) return; spinning=true;
   animateVB([0,0,1000,1000]); zoomBtn.style.display='none';
   var pills=document.querySelectorAll('.shikon .app');
-  var total=APPS.length, target=Math.floor(Math.random()*total);
+  var total=APPS.length;
+  var pool=APPS.map(function(a,i){return i;}).filter(function(i){return FILLED.indexOf(APPS[i].name)>=0;});
+  var target=pool[Math.floor(Math.random()*pool.length)];
   var steps=total*2+target, i=0, delay=45;
   function clearHi(){ pills.forEach(function(g){ g.querySelector('rect').setAttribute('fill','#FFFFFF'); }); }
   function tick(){
@@ -100,7 +106,7 @@ document.querySelectorAll('.shikon .app').forEach(function(g){
     var a=APPS[+g.getAttribute('data-i')];
     mock.innerHTML='';
     panel.innerHTML='<b>'+a.name+'</b><span class="sector">'+a.sector+'</span><br>'+a.intro+
-      '<br><button id="shikon-open">このアプリを開く（試作）</button>';
+      '<br><button id="shikon-open">'+(FILLED.indexOf(a.name)>=0?'このアプリを開く':'準備中の画面を見る')+'</button>';
     document.getElementById('shikon-open').onclick=function(){ recordOpen(a.name);
       if(a.name==='となりの席へ'){ openTonari(); return; }
       if(a.name==='30分だけ、どうぞ'){ open30(); return; }
@@ -117,6 +123,11 @@ document.querySelectorAll('.shikon .app').forEach(function(g){
       if(a.name==='ルールは30秒'){ openRule(); return; }
       if(a.name==='予習は3分'){ openYoshu(); return; }
       if(a.name==='ひとりでも大丈夫'){ openHitori(); return; }
+      if(a.name==='シルエット当て'){ openSilhouette(); return; }
+      if(a.name==='観戦ビンゴ'){ openBingo(); return; }
+      if(a.name==='次の拍手へ'){ openTsugi(); return; }
+      if(a.name==='鑑賞の作法帖'){ openKansho(); return; }
+      if(a.name==='紫紺川柳'){ openSenryu(); return; }
       mock.innerHTML='<div class="mock"><b style="color:#3B2E5A;font-size:1.2em">'+a.name+'</b><br>'+a.intro+
         '<br><span style="color:#8A76B5">ここに「'+a.name+'」の中身が入ります（試作画面）</span>'+
         '<br><button class="sub" id="shikon-back">曼荼羅に戻る</button></div>';
@@ -781,6 +792,209 @@ function openIkenai(){
   }
   show();
   document.getElementById('i-next').onclick=function(){ pat++; show(); };
+  document.getElementById('shikon-back').onclick=function(){mock.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});};
+  mock.scrollIntoView({behavior:'smooth'});
+}
+function openSilhouette(){
+  var Q=[['🏉','ラグビーボール',['サッカーボール','ラグビーボール','バスケットボール'],'楕円形のボール。パスは後ろへ、走るのは前へ。'],
+         ['🎺','トランペット',['バイオリン','フルート','トランペット'],'金管楽器の花形。吹奏楽の晴れ舞台で輝きます。'],
+         ['🥋','柔道着',['剣道着','柔道着','空手着'],'礼に始まり礼に終わる。所作も見どころです。'],
+         ['🪭','扇子',['うちわ','扇子','手ぬぐい'],'落語では、扇子ひとつが箸にも手紙にもなります。'],
+         ['🏸','シャトル',['シャトル','ピンポン玉','羽子板の羽'],'バドミントンのシャトル。速さと静けさの競技です。'],
+         ['🎻','バイオリン',['チェロ','ギター','バイオリン'],'弦楽器の主役。弓の動きにも拍手を。'],
+         ['📷','カメラ',['ビデオカメラ','カメラ','双眼鏡'],'写真部の道具。撮る側も、学生の舞台です。'],
+         ['⚽','サッカーボール',['ラグビーボール','サッカーボール','バレーボール'],'丸いボールひとつで、90分の物語が生まれます。']];
+  var order=Q.map(function(_,i){return i;}).sort(function(){return Math.random()-0.5;});
+  var i=0, score=0;
+  mock.innerHTML='<div class="mock" style="text-align:left"><b style="color:#3B2E5A;font-size:1.3em">シルエット当て</b><br>'
+   +'影の形から、競技や楽器の道具を当ててください。全'+Q.length+'問です。'
+   +'<div id="sil-out" style="margin-top:14px"></div>'
+   +'<br><button class="sub" id="shikon-back">曼荼羅に戻る</button></div>';
+  var out=document.getElementById('sil-out');
+  function show(){
+    if(i>=order.length){
+      out.innerHTML=cardBox('結果',score+'／'+Q.length+'問正解。'
+        +(score===Q.length?'影だけで全部お見通し。拍手の席の達人です。':'道具を覚えると、次にその部を見に行く理由がひとつ増えます。'));
+      return;
+    }
+    var q=Q[order[i]];
+    var html='<div style="text-align:center;font-size:5.5em;line-height:1.25;filter:brightness(0);opacity:.85" aria-hidden="true">'+q[0]+'</div>'
+      +'<div style="text-align:center;color:#3B2E5A;font-weight:bold">第'+(i+1)+'問　これは何でしょう？</div>'
+      +'<div style="text-align:center;margin-top:10px">';
+    q[2].forEach(function(c){ html+='<button class="sil-c sub" data-v="'+c+'" style="margin:4px">'+c+'</button>'; });
+    html+='</div><div id="sil-msg" style="margin-top:12px;text-align:center;font-weight:bold;color:#3B2E5A"></div>';
+    out.innerHTML=html;
+    out.querySelectorAll('.sil-c').forEach(function(b){
+      b.onclick=function(){
+        var ok=(b.getAttribute('data-v')===q[1]); if(ok)score++;
+        out.querySelectorAll('.sil-c').forEach(function(x){x.disabled=true;});
+        document.getElementById('sil-msg').innerHTML=(ok?'正解、':'残念、')+q[1]+'でした。'+q[3]
+          +'<br><button id="sil-next" style="margin-top:10px">次の問題へ</button>';
+        document.getElementById('sil-next').onclick=function(){ i++; show(); };
+      };
+    });
+  }
+  show();
+  document.getElementById('shikon-back').onclick=function(){mock.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});};
+  mock.scrollIntoView({behavior:'smooth'});
+}
+function openBingo(){
+  var ITEMS=['円陣','礼・挨拶','選手交代','好プレーへの拍手','相手への拍手','静かな集中','学生の笑顔','応援の声','終わりの挨拶',
+             'マネージャーの仕事','審判への敬意','仲間を励ます声'];
+  var cells=[], marked={};
+  function draw(){
+    cells=ITEMS.slice().sort(function(){return Math.random()-0.5;}).slice(0,9);
+    marked={};
+    var html='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px">';
+    cells.forEach(function(t,idx){
+      html+='<button class="bingo-c sub" data-i="'+idx+'" style="min-height:76px;border-radius:12px;font-size:.95em;line-height:1.4">'+t+'</button>';
+    });
+    html+='</div><div id="bingo-msg" style="margin-top:12px;text-align:center;font-weight:bold;color:#3B2E5A">'
+      +'見つけたら、押して印をつけてください。</div>';
+    document.getElementById('bingo-out').innerHTML=html;
+    document.querySelectorAll('.bingo-c').forEach(function(b){
+      b.onclick=function(){
+        var idx=+b.getAttribute('data-i');
+        marked[idx]=!marked[idx];
+        b.style.background=marked[idx]?'#FFD94D':'#fff';
+        b.style.borderColor=marked[idx]?'#C9A86A':'#B7A6D9';
+        check();
+      };
+    });
+  }
+  function check(){
+    var lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]], bingo=0, n=0;
+    lines.forEach(function(L){ if(L.every(function(i){return marked[i];})) bingo++; });
+    Object.keys(marked).forEach(function(k){ if(marked[k]) n++; });
+    document.getElementById('bingo-msg').textContent=bingo>0
+      ?'ビンゴ！ 見つける目が、もう応援になっています。'
+      :'（'+n+'／9）勝敗より先に、見つける楽しみを。';
+  }
+  mock.innerHTML='<div class="mock" style="text-align:left"><b style="color:#3B2E5A;font-size:1.3em">観戦ビンゴ</b><br>'
+   +'会場で見つけたら印をつける、小さな探しもの遊びです。'
+   +'<div id="bingo-out"></div>'
+   +'<div style="text-align:center"><button id="bingo-shuffle">札を入れ替える</button></div>'
+   +'<br><button class="sub" id="shikon-back">曼荼羅に戻る</button></div>';
+  draw();
+  document.getElementById('bingo-shuffle').onclick=draw;
+  document.getElementById('shikon-back').onclick=function(){mock.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});};
+  mock.scrollIntoView({behavior:'smooth'});
+}
+function openTsugi(){
+  mock.innerHTML='<div class="mock" style="text-align:left"><b style="color:#3B2E5A;font-size:1.3em">次の拍手へ</b><br>'
+   +'今日の舞台の余韻を、次の約束に変える小さな札です。日程は公式の案内で確かめてください。'
+   +'<div style="margin:12px 0">今日見たもの：<select id="ts-what"><option>試合</option><option>公演</option><option>展示・発表</option><option>配信・報告</option></select>'
+   +'　心に残ったのは：<select id="ts-feel"><option>学生の真剣な姿</option><option>仲間同士の声かけ</option><option>相手への敬意</option><option>静かな集中</option><option>終わりの笑顔</option></select></div>'
+   +'<div style="margin:8px 0">部・団体名：<input id="ts-club" placeholder="例：サッカー部" style="font-size:1em;padding:6px;width:55%"></div>'
+   +'<button id="ts-make">次の拍手の札を作る</button>'
+   +'<div id="ts-out" style="margin-top:14px"></div>'
+   +'<div style="margin-top:12px"><a href="https://meiji-culture.github.io/meiji-navi/" target="_blank" rel="noopener" '
+   +'style="display:inline-block;background:#3B2E5A;color:#fff;border-radius:999px;padding:9px 22px;text-decoration:none">めいじ応援ナビで次の公式予定を見る</a></div>'
+   +'<br><button class="sub" id="shikon-back">曼荼羅に戻る</button></div>';
+  document.getElementById('ts-make').onclick=function(){
+    var what=document.getElementById('ts-what').value,
+        feel=document.getElementById('ts-feel').value,
+        club=document.getElementById('ts-club').value.trim();
+    var who=club?('明治の'+club):'明治の学生';
+    var text='今日の'+what+'で、'+feel+'が心に残りました。'+who+'の次の舞台も、拍手の席から見守りたいと思います。'
+      +'公式の予定を確かめて、無理のない日に、また。';
+    document.getElementById('ts-out').innerHTML=cardBox('次の拍手の札',text)
+      +'<button id="ts-copy" style="margin-top:10px">この文をコピー</button> <span id="ts-done" style="color:#3B2E5A;font-weight:bold"></span>';
+    document.getElementById('ts-copy').onclick=function(){
+      function done(){document.getElementById('ts-done').textContent='コピーしました';}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,done);}
+      else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');}catch(e){} ta.remove(); done();}
+    };
+  };
+  document.getElementById('shikon-back').onclick=function(){mock.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});};
+  mock.scrollIntoView({behavior:'smooth'});
+}
+function openKansho(){
+  var DATA={
+   '演劇・舞台':['開演前に、携帯電話は音の出ない設定に。途中入場は係員の案内に従います。',
+                '上演中の私語と撮影は、原則として控えます。笑いや拍手の自然な反応は、舞台への贈り物です。',
+                '幕が下りたら、余韻の中で拍手を。演者への声かけは、公式の案内があるときだけに。'],
+   '音楽':['曲の途中の楽章間では、拍手を控えるのが通例です。プログラムで曲の切れ目を確かめておくと安心です。',
+           '指揮者が手を下ろし、演奏者が構えを解いてから拍手を。迷ったら、周りの拍手にそっと合わせます。',
+           'アンコールは、求める拍手があってこそ。無理に求めず、感謝の拍手を長く。'],
+   '展示・発表':['作品には触れず、少し離れて。撮影の可否は、会場の案内を確かめてください。',
+                '感想は、学生の工夫に目を向けて。順位づけではなく、見つけた良さを言葉に。',
+                'アンケートや感想ノートがあれば、短くても具体的に。それが次の作品への拍手になります。'],
+   '落語・演芸':['高座の間（ま）を楽しむ芸です。笑い声そのものが、一番の拍手になります。',
+                '携帯電話の音は、噺の世界を壊します。音の出ない設定を確かめてから席へ。',
+                'サゲのあとの余韻を味わって、拍手を。出待ちはせず、静かに帰るのも作法です。']};
+  var names=Object.keys(DATA);
+  var html='<div class="mock" style="text-align:left"><b style="color:#3B2E5A;font-size:1.3em">鑑賞の作法帖</b><br>'
+   +'文化系の舞台の楽しみ方と、拍手の余韻の守り方です。会場の公式案内が、いつも優先です。'
+   +'<div style="margin:12px 0;text-align:center">';
+  names.forEach(function(n){ html+='<button class="kansho-c sub" data-v="'+n+'" style="margin:4px">'+n+'</button>'; });
+  html+='</div><div id="kansho-out"></div>'
+   +'<br><button class="sub" id="shikon-back">曼荼羅に戻る</button></div>';
+  mock.innerHTML=html;
+  function show(name){
+    var d=DATA[name];
+    document.getElementById('kansho-out').innerHTML=
+      cardBox(name+'｜見る前',d[0])+'<div style="height:10px"></div>'
+      +cardBox(name+'｜最中',d[1])+'<div style="height:10px"></div>'
+      +cardBox(name+'｜終わってから',d[2]);
+    document.querySelectorAll('.kansho-c').forEach(function(b){
+      var on=b.getAttribute('data-v')===name;
+      b.style.background=on?'#FFD94D':'#fff';
+    });
+  }
+  document.querySelectorAll('.kansho-c').forEach(function(b){
+    b.onclick=function(){ show(b.getAttribute('data-v')); };
+  });
+  show(names[0]);
+  document.getElementById('shikon-back').onclick=function(){mock.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});};
+  mock.scrollIntoView({behavior:'smooth'});
+}
+function openSenryu(){
+  var KAMI=['拍手して','紫紺色','冬の朝','幕が開く','たすき手に','晴れ舞台'];
+  var NAKA=['心を込めて','笑顔が光る','声援よりも','舞台の上で','心は紫紺','仲間の声が'];
+  var SHIMO=['拍手する','見守ろう','また来よう','胸躍る','春を待つ','席に着く'];
+  var idx=[0,0,0];
+  mock.innerHTML='<div class="mock" style="text-align:left"><b style="color:#3B2E5A;font-size:1.3em">紫紺川柳</b><br>'
+   +'五・七・五の部品を押すと入れ替わります。気に入った一句を、言葉の拍手に。'
+   +'<div id="sen-out" style="margin-top:14px"></div>'
+   +'<div style="text-align:center;margin-top:12px"><button id="sen-roll">部品を回す</button></div>'
+   +'<br><button class="sub" id="shikon-back">曼荼羅に戻る</button></div>';
+  function line(){ return KAMI[idx[0]]+'　'+NAKA[idx[1]]+'　'+SHIMO[idx[2]]; }
+  function show(){
+    var parts=[KAMI[idx[0]],NAKA[idx[1]],SHIMO[idx[2]]];
+    var html='<div style="text-align:center">';
+    parts.forEach(function(p,i){
+      html+='<button class="sen-p" data-i="'+i+'" style="margin:4px;font-size:1.15em;padding:12px 18px">'+p+'</button>';
+    });
+    html+='</div><div style="margin-top:14px">'+cardBox('今日の一句',line())+'</div>'
+      +'<div style="text-align:center"><button id="sen-copy" class="sub">この一句をコピー</button> '
+      +'<span id="sen-done" style="color:#3B2E5A;font-weight:bold"></span></div>';
+    document.getElementById('sen-out').innerHTML=html;
+    document.querySelectorAll('.sen-p').forEach(function(b){
+      b.onclick=function(){
+        var i=+b.getAttribute('data-i');
+        var len=[KAMI,NAKA,SHIMO][i].length;
+        idx[i]=(idx[i]+1)%len; show();
+      };
+    });
+    document.getElementById('sen-copy').onclick=function(){
+      var text=line();
+      function done(){document.getElementById('sen-done').textContent='コピーしました';}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,done);}
+      else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');}catch(e){} ta.remove(); done();}
+    };
+  }
+  document.getElementById('sen-roll').onclick=function(){
+    var n=0;
+    var timer=setInterval(function(){
+      idx=[Math.floor(Math.random()*KAMI.length),Math.floor(Math.random()*NAKA.length),Math.floor(Math.random()*SHIMO.length)];
+      show();
+      if(++n>=10) clearInterval(timer);
+    },90);
+  };
+  show();
   document.getElementById('shikon-back').onclick=function(){mock.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});};
   mock.scrollIntoView({behavior:'smooth'});
 }
