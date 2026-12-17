@@ -77,6 +77,7 @@ document.querySelectorAll('.shikon .app').forEach(function(g){
       if(a.name==='となりの席へ'){ openTonari(); return; }
       if(a.name==='30分だけ、どうぞ'){ open30(); return; }
       if(a.name==='はじめての持ち物帖'){ openMochimono(); return; }
+      if(a.name==='拍手どき'){ openHakushu(); return; }
       mock.innerHTML='<div class="mock"><b style="color:#3B2E5A;font-size:1.2em">'+a.name+'</b><br>'+a.intro+
         '<br><span style="color:#8A76B5">ここに「'+a.name+'」の中身が入ります（試作画面）</span>'+
         '<br><button class="sub" id="shikon-back">曼荼羅に戻る</button></div>';
@@ -328,7 +329,7 @@ function renderArchive(){
    +(notices?'<br><b>お知らせ</b><br>'+notices:'')
    +'<br><b>アーカイブ（二軍）</b><br>'+arch
    +'<br><b>候補生（次にデビューする順）</b><br>'+cands
-   +'<br><button class="sub" id="shikon-reset">記録をリセット</button>';
+   +'<button class="sub" id="shikon-reset">記録をリセット</button>';
   document.querySelectorAll('.arch-open').forEach(function(b){
     b.onclick=function(){ openArchived(b.getAttribute('data-name')); }; });
   document.getElementById('shikon-reset').onclick=function(){ STORE.clear(); location.reload(); };
@@ -374,6 +375,55 @@ function openMochimono(){
     }
     document.querySelectorAll('.m-check').forEach(function(c){ c.onchange=prog; });
     prog();
+  };
+  document.getElementById('shikon-back').onclick=function(){mock.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});};
+  mock.scrollIntoView({behavior:'smooth'});
+}
+
+function openHakushu(){
+  var DATA={
+   '球技（ラグビー・サッカー・野球など）':{
+     yes:['良いプレーの直後','交代で入る・退く選手へ','相手の好プレーにも','試合終了、両チームへ'],
+     quiet:['プレーが続いている最中の大きな声援は、周囲の様子を見て','選手が集中する場面（キック・投球の直前など）'],
+     tip:'迷ったら、周りの拍手にそっと合わせるのが一番の作法です。'},
+   '格闘・武道（柔道・剣道・相撲など）':{
+     yes:['一本・技が決まった直後','試合終了、両者へ','礼のあと'],
+     quiet:['組み合っている最中','審判の判定を待つ間','倒れた選手が起き上がるまで'],
+     tip:'勝った方だけでなく、負けた方にも同じ拍手を。'},
+   '陸上・水泳・記録競技':{
+     yes:['ゴール・フィニッシュの瞬間','自己記録が出たとき','最後の選手がゴールするまで'],
+     quiet:['スタートの合図の直前','選手が構えた瞬間'],
+     tip:'順位に関わらず、挑戦そのものに拍手を。'},
+   '演劇・舞台':{
+     yes:['幕が下りたとき','幕間','カーテンコール'],
+     quiet:['上演中（笑い声は自然な範囲で）','静かな場面・間'],
+     tip:'拍手のタイミングは、客席全体の空気に合わせると安心です。'},
+   '音楽（吹奏楽・合唱・管弦楽など）':{
+     yes:['曲が終わり、指揮者が手を下ろしたとき','ソロのあと（ジャンルによる）','全曲終了後'],
+     quiet:['楽章と楽章の間（クラシックでは拍手しないのが慣例）','曲の余韻が残っている間'],
+     tip:'迷ったら、指揮者が客席を向くまで待つのが確実です。'},
+   '落語・演芸':{
+     yes:['出囃子で登場したとき','枕の笑いどころ','サゲ（落ち）のあと'],
+     quiet:['噺の山場、静かな場面','間を味わうところ'],
+     tip:'笑い声そのものが一番の拍手です。無理に笑わず、自然に。'}
+  };
+  var opts=Object.keys(DATA).map(function(k){return '<option>'+k+'</option>';}).join('');
+  mock.innerHTML='<div class="mock" style="text-align:left">'
+   +'<b style="color:#3B2E5A;font-size:1.3em">拍手どき</b><br>'
+   +'拍手してよい時と、静かに見守る時。ジャンル別にまとめました。'
+   +'<div style="margin:12px 0">ジャンル：<select id="h-genre" style="font-size:1em;padding:6px;max-width:100%">'+opts+'</select></div>'
+   +'<button id="h-make">拍手どきを見る</button>'
+   +'<div id="h-out" style="margin-top:14px"></div>'
+   +'<br><button class="sub" id="shikon-back">曼荼羅に戻る</button></div>';
+  document.getElementById('h-make').onclick=function(){
+    var g=document.getElementById('h-genre').value, d=DATA[g];
+    document.getElementById('h-out').innerHTML=
+      '<div style="background:#fff;border:2px solid #C9A86A;border-radius:12px;padding:14px;line-height:1.9">'
+      +'<b style="color:#3B2E5A">'+g+'</b>'
+      +'<br><b>拍手どき</b><br>・'+d.yes.join('<br>・')
+      +'<br><b>静かに見守るとき</b><br>・'+d.quiet.join('<br>・')
+      +'<br><span style="color:#8A76B5">'+d.tip+'</span>'
+      +'<br><span style="color:#8A76B5">声出し・撮影の可否は、必ず公式案内で確認してください。</span></div>';
   };
   document.getElementById('shikon-back').onclick=function(){mock.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});};
   mock.scrollIntoView({behavior:'smooth'});
