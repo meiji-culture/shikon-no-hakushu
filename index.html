@@ -68,7 +68,9 @@ zoomBtn.onclick=function(){animateVB([0,0,1000,1000]);zoomBtn.style.display='non
 var FILLED=['となりの席へ','30分だけ、どうぞ','はじめての持ち物帖','拍手どき','部めぐりすごろく',
  'ひとりでも大丈夫','予習は3分','ルールは30秒','今日のひと部','見守り十か条','○×で覚える部',
  '紫紺かるた','観戦おみくじ','差し入れの前に','行けない日の拍手','シルエット当て','観戦ビンゴ',
- '次の拍手へ','鑑賞の作法帖','紫紺川柳'];
+ '次の拍手へ','鑑賞の作法帖','紫紺川柳','行ける日、見つけた','紙の招待状','一緒に行く人へ','会場の案内帳',
+ 'やさしい画面','音で当てる部','知らない部へ','小さな部も、どうぞ','私の観戦手帳','思い出の半券',
+ '季節の節目帖','見守りチェック','部から一言','舞台袖図鑑','部のあゆみ','公式の窓口へ'];
 var rouletteBtn=document.getElementById('shikon-roulette'), spinning=false;
 rouletteBtn.onclick=function(){
   if(spinning) return; spinning=true;
@@ -128,6 +130,22 @@ document.querySelectorAll('.shikon .app').forEach(function(g){
       if(a.name==='次の拍手へ'){ openTsugi(); return; }
       if(a.name==='鑑賞の作法帖'){ openKansho(); return; }
       if(a.name==='紫紺川柳'){ openSenryu(); return; }
+      if(a.name==='公式の窓口へ'){ openMadoguchi(); return; }
+      if(a.name==='部のあゆみ'){ openAyumi(); return; }
+      if(a.name==='舞台袖図鑑'){ openButai(); return; }
+      if(a.name==='部から一言'){ openHitokoto(); return; }
+      if(a.name==='見守りチェック'){ openCheck(); return; }
+      if(a.name==='季節の節目帖'){ openKisetsu(); return; }
+      if(a.name==='思い出の半券'){ openHanken(); return; }
+      if(a.name==='私の観戦手帳'){ openTecho(); return; }
+      if(a.name==='小さな部も、どうぞ'){ openChiisana(); return; }
+      if(a.name==='知らない部へ'){ openShiranai(); return; }
+      if(a.name==='音で当てる部'){ openOto(); return; }
+      if(a.name==='やさしい画面'){ openYasashii(); return; }
+      if(a.name==='会場の案内帳'){ openKaijo(); return; }
+      if(a.name==='一緒に行く人へ'){ openIssho(); return; }
+      if(a.name==='紙の招待状'){ openKami(); return; }
+      if(a.name==='行ける日、見つけた'){ openIkeru(); return; }
       mock.innerHTML='<div class="mock"><b style="color:#3B2E5A;font-size:1.2em">'+a.name+'</b><br>'+a.intro+
         '<br><span style="color:#8A76B5">ここに「'+a.name+'」の中身が入ります（試作画面）</span>'+
         '<br><button class="sub" id="shikon-back">曼荼羅に戻る</button></div>';
@@ -997,6 +1015,251 @@ function openSenryu(){
   show();
   document.getElementById('shikon-back').onclick=function(){mock.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});};
   mock.scrollIntoView({behavior:'smooth'});
+}
+
+function simpleApp(title,lead,inner,setup){
+  mock.innerHTML='<div class="mock" style="text-align:left"><b style="color:#3B2E5A;font-size:1.3em">'+title+'</b><br>'+lead+inner
+   +'<br><button class="sub" id="shikon-back">曼荼羅に戻る</button></div>';
+  if(setup)setup();
+  document.getElementById('shikon-back').onclick=function(){mock.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});};
+  mock.scrollIntoView({behavior:'smooth'});
+}
+function sel(id,opts){return '<select id="'+id+'" style="font-size:1em;padding:6px;max-width:100%">'
+  +opts.map(function(o){return '<option>'+o+'</option>';}).join('')+'</select>';}
+function copyBtn(id,text){
+  return '<button id="'+id+'" style="margin-top:10px">コピー</button> <span id="'+id+'-done" style="color:#3B2E5A;font-weight:bold"></span>';
+}
+function wireCopy(id,getText){
+  document.getElementById(id).onclick=function(){
+    var text=getText();
+    function done(){document.getElementById(id+'-done').textContent='コピーしました';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,done);}
+    else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');}catch(e){} ta.remove(); done();}
+  };
+}
+function openIkeru(){
+  simpleApp('行ける日、見つけた','行ける曜日と時間帯を選ぶと、探し方の目安が出ます。予定そのものは公式カレンダーで確認してください。',
+   '<div style="margin:12px 0">曜日：'+sel('ik-d',['平日','土曜日','日曜日','祝日'])+'　時間帯：'+sel('ik-t',['午前','午後','夕方・夜'])+'</div>'
+   +'<button id="ik-make">探し方を見る</button><div id="ik-out" style="margin-top:14px"></div>',
+   function(){ document.getElementById('ik-make').onclick=function(){
+     var d=document.getElementById('ik-d').value,t=document.getElementById('ik-t').value;
+     document.getElementById('ik-out').innerHTML=cardBox(d+'・'+t,
+       'めいじ応援ナビで、その日の予定を眺めてみましょう。気になる部があれば、公式案内で日時と会場を確認してから計画を。'
+       +'<br><a href="https://meiji-culture.github.io/meiji-navi/" target="_blank" rel="noopener">めいじ応援ナビを開く</a>');
+   };});
+}
+function openKami(){
+  simpleApp('紙の招待状','手渡しできる招待状の文面を作ります。印刷して、そっと渡すのも応援です。',
+   '<div style="margin:12px 0">宛名：<input id="km-to" placeholder="例：お母さんへ" style="font-size:1em;padding:6px;width:55%"></div>'
+   +'<div style="margin:8px 0">部・団体名：<input id="km-club" placeholder="例：吹奏楽部" style="font-size:1em;padding:6px;width:55%"></div>'
+   +'<div style="margin:8px 0">日時・場所：<input id="km-when" placeholder="例：12月20日 14時、○○ホール" style="font-size:1em;padding:6px;width:70%"></div>'
+   +'<button id="km-make">招待状を作る</button><div id="km-out" style="margin-top:14px"></div>',
+   function(){ document.getElementById('km-make').onclick=function(){
+     var to=document.getElementById('km-to').value.trim()||'あなたへ';
+     var club=document.getElementById('km-club').value.trim();
+     var when=document.getElementById('km-when').value.trim();
+     var text=to+'\n\n明治の学生の舞台へ、ご招待します。'
+       +(club?'\n'+club+'の舞台です。':'')+(when?'\n'+when:'')
+       +'\n主役は学生。私たちは、拍手の席から。\nご都合が合えば、となりの席でお待ちしています。無理のない範囲でどうぞ。';
+     document.getElementById('km-out').innerHTML=
+       '<div style="background:#FFFDF4;border:2px solid #C9A86A;border-radius:12px;padding:18px;line-height:2;white-space:pre-wrap">'+text+'</div>'
+       +copyBtn('km-copy');
+     wireCopy('km-copy',function(){return text;});
+   };});
+}
+function openIssho(){
+  var DATA={'初めての人':'ルール説明は最小限に。良い場面で一緒に拍手するだけで十分です。帰りの時間も先に伝えておくと安心です。',
+            '久しぶりの人':'昔の思い出話も交えながら。今の学生の姿を一緒に見守りましょう。',
+            '子どもと一緒':'30分だけでも大丈夫と先に伝えて。大きな音の会場では耳の保護も。',
+            '高齢の家族と':'座りやすい席、休憩の取り方、帰りの交通手段を先に確認を。'};
+  simpleApp('一緒に行く人へ','一緒に行く相手に合わせた、心配りの目安です。',
+   '<div style="margin:12px 0">相手：'+sel('is-w',Object.keys(DATA))+'</div>'
+   +'<button id="is-make">心配りを見る</button><div id="is-out" style="margin-top:14px"></div>',
+   function(){ document.getElementById('is-make').onclick=function(){
+     var w=document.getElementById('is-w').value;
+     document.getElementById('is-out').innerHTML=cardBox(w,DATA[w]);
+   };});
+}
+function openKaijo(){
+  var DATA={'席が分からない':'入場口の案内係に、チケットを見せて聞くのが一番確実です。開演直前は混むので、少し早めに。',
+            'トイレ・休憩':'入場したら、まず場所を確認。休憩時間は混むので、幕間・区切りの直後に動くのがおすすめです。',
+            '帰り道が心配':'来た道を覚えておく、帰りの電車の時刻を先に見る。混雑を避けるなら、少し時間をずらして余韻を楽しむのも手です。',
+            '忘れ物をした':'会場の落とし物窓口と、主催者の公式案内を確認してください。'};
+  simpleApp('会場の案内帳','会場で困ったときの、落ち着いた対処の目安です。',
+   '<div style="margin:12px 0">困りごと：'+sel('kj-q',Object.keys(DATA))+'</div>'
+   +'<button id="kj-make">対処を見る</button><div id="kj-out" style="margin-top:14px"></div>',
+   function(){ document.getElementById('kj-make').onclick=function(){
+     var q=document.getElementById('kj-q').value;
+     document.getElementById('kj-out').innerHTML=cardBox(q,DATA[q]);
+   };});
+}
+function openYasashii(){
+  simpleApp('やさしい画面','文字の大きさを変えて、読みやすさを試せます。',
+   '<div id="ys-sample" style="background:#fff;border:2px solid #C9A86A;border-radius:12px;padding:16px;line-height:1.9;margin:14px 0">'
+   +'主役は学生。私たちは、拍手の席から。元父母の会の仲間が、元気な拍手で見守ります。</div>'
+   +'<div style="text-align:center"><button id="ys-big">文字を大きく</button> <button class="sub" id="ys-small">文字を小さく</button></div>',
+   function(){
+     var size=1, el=document.getElementById('ys-sample');
+     document.getElementById('ys-big').onclick=function(){ size=Math.min(1.8,size+0.15); el.style.fontSize=size+'em'; };
+     document.getElementById('ys-small').onclick=function(){ size=Math.max(0.8,size-0.15); el.style.fontSize=size+'em'; };
+   });
+}
+function openOto(){
+  var Q=[['カーン！と金属の音、グラウンドに響く','野球部（バットの音）'],
+         ['ドン、ドン、と太鼓のような音と歓声','応援団・吹奏楽の演奏'],
+         ['シャッ、シャッ、と畳を滑る足音','柔道部'],
+         ['ピーッ、と笛の音で試合が止まる','サッカー部・ラグビー部'],
+         ['カラーン、と木の音が舞台に響く','落語の拍子木'],
+         ['ザーッ、と水しぶきの音','水泳部']];
+  var i=0,score=0;
+  simpleApp('音で当てる部','音の様子から、どの部か当ててみましょう。全'+Q.length+'問です。',
+   '<div id="ot-out" style="margin-top:14px"></div>',
+   function(){
+     var out=document.getElementById('ot-out');
+     function show(){
+       if(i>=Q.length){ out.innerHTML=cardBox('結果',score+'／'+Q.length+'問正解。音を聞き分ける耳は、拍手の席の宝物です。'); return; }
+       var wrong=Q[(i+2)%Q.length][1];
+       var choices=Math.random()<0.5?[Q[i][1],wrong]:[wrong,Q[i][1]];
+       out.innerHTML=cardBox('第'+(i+1)+'問',Q[i][0])
+         +'<div style="margin-top:12px">'+choices.map(function(c){return '<button class="ot-c" data-v="'+c+'" style="margin:4px">'+c+'</button>';}).join('')+'</div>'
+         +'<div id="ot-msg" style="margin-top:12px;font-weight:bold;color:#3B2E5A"></div>';
+       document.querySelectorAll('.ot-c').forEach(function(b){ b.onclick=function(){
+         var ok=b.getAttribute('data-v')===Q[i][1]; if(ok)score++;
+         document.getElementById('ot-msg').innerHTML=(ok?'正解。':'残念、正解は「'+Q[i][1]+'」でした。')
+           +'<br><button id="ot-next" style="margin-top:10px">次の問題へ</button>';
+         document.querySelectorAll('.ot-c').forEach(function(x){x.disabled=true;});
+         document.getElementById('ot-next').onclick=function(){ i++; show(); };
+       };});
+     }
+     show();
+   });
+}
+function shuffleClub(title,lead,clubs,msg){
+  simpleApp(title,lead,
+   '<div id="sc-out" style="margin:16px 0;text-align:center;font-size:1.6em;font-weight:bold;color:#3B2E5A">？</div>'
+   +'<div style="text-align:center"><button id="sc-roll">引く</button></div>'
+   +'<div id="sc-msg" style="margin-top:12px;text-align:center"></div>',
+   function(){
+     var out=document.getElementById('sc-out'),m=document.getElementById('sc-msg'),busy=false;
+     document.getElementById('sc-roll').onclick=function(){
+       if(busy)return; busy=true; m.textContent='';
+       var n=0,target=clubs[Math.floor(Math.random()*clubs.length)];
+       var timer=setInterval(function(){
+         out.textContent=clubs[Math.floor(Math.random()*clubs.length)];
+         if(++n>=16){ clearInterval(timer); out.textContent=target; busy=false; m.textContent=msg(target); }
+       },80);
+     };
+   });
+}
+function openShiranai(){
+  shuffleClub('知らない部へ','知らない部にこそ、新しい出会いがあります。ひとつ引いてみましょう。',
+   ['ボードセーリング部','スキー部','ゴルフ部','相撲部','剣道部','書道部','写真部','映画研究会','合唱部','卓球部'],
+   function(t){return '今日は「'+t+'」へ。公式の予定を調べて、初めての舞台に拍手を。';});
+}
+function openChiisana(){
+  shuffleClub('小さな部も、どうぞ','大きな大会だけでなく、小さな部・同好会の舞台にも拍手を。',
+   ['落語研究会','書道部','写真部','美術部','映画研究会','合唱部','卓球部','ゴルフ部'],
+   function(t){return '「'+t+'」の舞台は、近い距離で見守れるのが魅力です。公式案内で予定を確認してみましょう。';});
+}
+function openTecho(){
+  simpleApp('私の観戦手帳','行った舞台を、この端末の中だけに記録します。',
+   '<div style="margin:12px 0">日付：<input id="tc-date" placeholder="例：12月19日" style="font-size:1em;padding:6px;width:45%"></div>'
+   +'<div style="margin:8px 0">部・公演：<input id="tc-club" placeholder="例：サッカー部 決勝" style="font-size:1em;padding:6px;width:70%"></div>'
+   +'<div style="margin:8px 0">一言：<input id="tc-note" placeholder="例：最後まで諦めない姿に拍手" style="font-size:1em;padding:6px;width:85%"></div>'
+   +'<button id="tc-add">手帳に書く</button><div id="tc-out" style="margin-top:14px"></div>',
+   function(){
+     function list(){
+       var rows=(state.techo||[]).map(function(r){return '・'+r;}).join('<br>')||'まだ記録がありません';
+       document.getElementById('tc-out').innerHTML=cardBox('観戦手帳',rows);
+     }
+     list();
+     document.getElementById('tc-add').onclick=function(){
+       var d=document.getElementById('tc-date').value.trim(),
+           c=document.getElementById('tc-club').value.trim(),
+           n=document.getElementById('tc-note').value.trim();
+       if(!c)return;
+       state.techo=state.techo||[];
+       state.techo.unshift([d,c,n].filter(Boolean).join('　'));
+       saveState(); list();
+     };
+   });
+}
+function openHanken(){
+  simpleApp('思い出の半券','行った舞台の半券を、言葉で残します。',
+   '<div style="margin:12px 0">部・公演：<input id="hk-club" placeholder="例：ラグビー部 準々決勝" style="font-size:1em;padding:6px;width:70%"></div>'
+   +'<div style="margin:8px 0">日付・会場：<input id="hk-when" placeholder="例：12月19日 熊谷" style="font-size:1em;padding:6px;width:70%"></div>'
+   +'<button id="hk-make">半券を作る</button><div id="hk-out" style="margin-top:14px"></div>',
+   function(){ document.getElementById('hk-make').onclick=function(){
+     var club=document.getElementById('hk-club').value.trim()||'学生の舞台';
+     var when=document.getElementById('hk-when').value.trim();
+     var text='【思い出の半券】\n'+club+(when?'\n'+when:'')+'\n主役は学生。私たちは、拍手の席から。';
+     document.getElementById('hk-out').innerHTML=
+       '<div style="background:#3B2E5A;color:#FFD94D;border:3px dashed #E8C766;border-radius:12px;padding:18px;line-height:2;white-space:pre-wrap;font-weight:bold">'+text+'</div>'
+       +copyBtn('hk-copy');
+     wireCopy('hk-copy',function(){return text;});
+   };});
+}
+function openKisetsu(){
+  var DATA={'春':'新入生を迎える季節。新しい部の舞台が始まります。初めての観戦にも良い頃です。',
+            '夏':'大会と公演が重なる季節。暑さ対策をして、30分だけでもどうぞ。',
+            '秋':'学生祭と大きな大会の季節。文化系の舞台も華やかです。',
+            '冬':'駅伝と選手権の季節。防寒をして、最後の選手まで拍手を。'};
+  simpleApp('季節の節目帖','季節ごとの、学生の舞台の眺め方です。',
+   '<div style="margin:12px 0">季節：'+sel('ks-s',Object.keys(DATA))+'</div>'
+   +'<button id="ks-make">節目を見る</button><div id="ks-out" style="margin-top:14px"></div>',
+   function(){ document.getElementById('ks-make').onclick=function(){
+     var s=document.getElementById('ks-s').value;
+     document.getElementById('ks-out').innerHTML=cardBox(s+'の節目',DATA[s]);
+   };});
+}
+function openCheck(){
+  var ITEMS=['学生が主役の書き方になっている','勝敗の予想や選手の順位付けをしていない','相手・他大学への敬意がある',
+             '日時・会場は公式情報で確認した','写真の撮影・掲載の可否を確認した','推測を事実のように書いていない'];
+  var html='<div style="background:#fff;border:2px solid #C9A86A;border-radius:12px;padding:14px;line-height:2.1;margin-top:12px">';
+  ITEMS.forEach(function(t){ html+='<label style="display:block"><input type="checkbox" class="ck-check" style="transform:scale(1.4);margin-right:10px">'+t+'</label>'; });
+  html+='<span id="ck-prog" style="color:#3B2E5A;font-weight:bold"></span></div>';
+  simpleApp('見守りチェック','投稿や案内の前に、静かなる応援の確認を。',html,function(){
+    function prog(){
+      var all=document.querySelectorAll('.ck-check'),done=0;
+      all.forEach(function(c){ if(c.checked)done++; });
+      document.getElementById('ck-prog').textContent=done===all.length
+        ?'確認できました。静かな拍手の言葉で届けましょう。':'（'+done+'／'+all.length+'）';
+    }
+    document.querySelectorAll('.ck-check').forEach(function(c){ c.onchange=prog; });
+    prog();
+  });
+}
+function openHitokoto(){
+  simpleApp('部から一言','学生の言葉は、公式に公開されたものだけを読みましょう。推測で補わないのが見守りの作法です。',
+   cardBox('読み方','・公式サイトや公式SNSの発信を読む<br>・切り取らず、前後も読む<br>・言葉の裏の努力を想像して、拍手に変える'
+     +'<br><span style="color:#8A76B5">予定や発信の入口は「公式の窓口へ」からどうぞ。</span>'),null);
+}
+function openButai(){
+  var DATA={'マネージャー':'練習と試合の運営を支える要。記録、連絡、準備のすべてに目を配ります。',
+            'トレーナー':'選手の体調と怪我の予防を支えます。',
+            '照明・音響':'舞台の空気を作る裏方。光と音のタイミングが作品を支えます。',
+            '制作・広報':'公演や大会を知らせ、観客を迎える入口を作ります。',
+            '審判・記録':'正確な判定と記録が、競技の公平さを守ります。'};
+  simpleApp('舞台袖図鑑','舞台を支える裏方の役割を知ると、拍手が深くなります。',
+   '<div style="margin:12px 0">役割：'+sel('bt-r',Object.keys(DATA))+'</div>'
+   +'<button id="bt-make">図鑑を見る</button><div id="bt-out" style="margin-top:14px"></div>',
+   function(){ document.getElementById('bt-make').onclick=function(){
+     var r=document.getElementById('bt-r').value;
+     document.getElementById('bt-out').innerHTML=cardBox(r,DATA[r]+'<br><span style="color:#8A76B5">裏方にも、同じ拍手を。</span>');
+   };});
+}
+function openAyumi(){
+  simpleApp('部のあゆみ','部の歴史は、公式に公開された沿革で読みましょう。何年ぶりの節目も、公式情報で確かめてから拍手を。',
+   cardBox('読み方','・創部の年と、節目の大会を公式沿革で確認<br>・「何年ぶり」は公式の発表で確かめる<br>・先輩から後輩へ、受け継がれるものに注目'
+     +'<br><span style="color:#8A76B5">推測で歴史を作らないことが、学生への敬意です。</span>'),null);
+}
+function openMadoguchi(){
+  simpleApp('公式の窓口へ','予定と会場は、公式の入口で確認しましょう。',
+   cardBox('入口',
+     '<a href="https://meiji-culture.github.io/meiji-navi/" target="_blank" rel="noopener">めいじ応援ナビ</a>（大会・公演の予定）<br>'
+     +'<a href="https://meiji-culture.github.io/meiji-ouen-map/" target="_blank" rel="noopener">応援マップ</a>（会場の場所）<br>'
+     +'<span style="color:#8A76B5">各部の公式サイト・公式SNSもあわせて確認してください。日時・会場の最終確認は主催者の公式案内が正です。</span>'),null);
 }
 })();
 </script>
