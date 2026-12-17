@@ -108,6 +108,11 @@ document.querySelectorAll('.shikon .app').forEach(function(g){
       if(a.name==='拍手どき'){ openHakushu(); return; }
       if(a.name==='部めぐりすごろく'){ openSugoroku(); return; }
       if(a.name==='見守り十か条'){ openJukkajo(); return; }
+      if(a.name==='行けない日の拍手'){ openIkenai(); return; }
+      if(a.name==='差し入れの前に'){ openSashiire(); return; }
+      if(a.name==='観戦おみくじ'){ openOmikuji(); return; }
+      if(a.name==='紫紺かるた'){ openKaruta(); return; }
+      if(a.name==='○×で覚える部'){ openMarubatsu(); return; }
       if(a.name==='今日のひと部'){ openKyo(); return; }
       if(a.name==='ルールは30秒'){ openRule(); return; }
       if(a.name==='予習は3分'){ openYoshu(); return; }
@@ -637,6 +642,145 @@ function openJukkajo(){
   }
   document.querySelectorAll('.j-check').forEach(function(c){ c.onchange=prog; });
   prog();
+  document.getElementById('shikon-back').onclick=function(){mock.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});};
+  mock.scrollIntoView({behavior:'smooth'});
+}
+
+function openMarubatsu(){
+  var Q=[
+   ['ラグビーでは、ボールを前に投げてよい',false,'前に投げるのは反則です。パスは後ろへ。'],
+   ['柔道は、礼に始まり礼に終わる',true,'その通り。所作も見どころです。'],
+   ['吹奏楽の演奏中、曲の途中で拍手してよい',false,'曲が終わり、指揮者が手を下ろしてから拍手を。'],
+   ['駅伝では、たすきをつないで走る',true,'区間ごとにたすきをつなぐ長距離リレーです。'],
+   ['落語では、笑い声そのものが拍手になる',true,'自然な笑いが一番の応援です。'],
+   ['相手の好プレーには拍手しない方がよい',false,'相手にも同じ拍手を。それが見守りの作法です。'],
+   ['バスケットボールで遠い位置から入れたシュートは3点',true,'スリーポイントシュートです。'],
+   ['展示会場では、作品に触って確かめてよい',false,'触れるかどうかは案内を確認し、原則は触れません。']
+  ];
+  var i=0, score=0;
+  mock.innerHTML='<div class="mock" style="text-align:left"><b style="color:#3B2E5A;font-size:1.3em">○×で覚える部</b><br>'
+   +'○か×か、8問のクイズです。'
+   +'<div id="q-out" style="margin-top:14px"></div>'
+   +'<br><button class="sub" id="shikon-back">曼荼羅に戻る</button></div>';
+  var out=document.getElementById('q-out');
+  function show(){
+    if(i>=Q.length){
+      out.innerHTML=cardBox('結果',score+'／'+Q.length+'問正解。'
+        +(score===Q.length?'全問正解。拍手の席の達人です。':'知らなかった分だけ、次の舞台が楽しみになります。'));
+      return;
+    }
+    out.innerHTML=cardBox('第'+(i+1)+'問',Q[i][0])
+      +'<div style="text-align:center;margin-top:12px"><button id="q-o" style="font-size:1.4em;width:84px;height:56px">○</button> '
+      +'<button id="q-x" class="sub" style="font-size:1.4em;width:84px;height:56px">×</button></div>'
+      +'<div id="q-msg" style="margin-top:12px;text-align:center;font-weight:bold;color:#3B2E5A"></div>';
+    function ans(v){
+      var ok=(v===Q[i][1]); if(ok)score++;
+      document.getElementById('q-msg').innerHTML=(ok?'正解。':'残念。')+Q[i][2]
+        +'<br><button id="q-next" style="margin-top:10px">次の問題へ</button>';
+      document.getElementById('q-o').disabled=true; document.getElementById('q-x').disabled=true;
+      document.getElementById('q-next').onclick=function(){ i++; show(); };
+    }
+    document.getElementById('q-o').onclick=function(){ans(true);};
+    document.getElementById('q-x').onclick=function(){ans(false);};
+  }
+  show();
+  document.getElementById('shikon-back').onclick=function(){mock.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});};
+  mock.scrollIntoView({behavior:'smooth'});
+}
+function openKaruta(){
+  var K=[['あ','朝のグラウンド、声が響く'],['か','歓声よりも、静かな拍手'],['さ','サゲのあとの、余韻の笑い'],
+         ['し','紫紺の縞に、胸が躍る'],['た','たすきをつなぐ、冬の朝'],['つ','つながる想い、広がるMeiji'],
+         ['は','拍手の席から、見守ります'],['ま','幕が上がれば、主役は学生'],['ゆ','ユニフォームに、誇りを込めて'],
+         ['ら','ラグビーのように、前に進め']];
+  var idx=Math.floor(Math.random()*K.length), flipped=false;
+  mock.innerHTML='<div class="mock" style="text-align:left"><b style="color:#3B2E5A;font-size:1.3em">紫紺かるた</b><br>'
+   +'札を押すと読み句が出ます。'
+   +'<div id="k2-card" style="margin:16px auto;width:180px;height:240px;background:#3B2E5A;border:3px solid #E8C766;border-radius:16px;'
+   +'display:flex;align-items:center;justify-content:center;color:#FFD94D;font-size:3em;font-weight:bold;cursor:pointer;text-align:center;padding:12px">'
+   +K[idx][0]+'</div>'
+   +'<div style="text-align:center"><button id="k2-next">次の札を引く</button></div>'
+   +'<br><button class="sub" id="shikon-back">曼荼羅に戻る</button></div>';
+  var card=document.getElementById('k2-card');
+  card.onclick=function(){
+    flipped=!flipped;
+    if(flipped){ card.style.background='#fff'; card.style.color='#3B2E5A'; card.style.fontSize='1.3em'; card.textContent=K[idx][1]; }
+    else{ card.style.background='#3B2E5A'; card.style.color='#FFD94D'; card.style.fontSize='3em'; card.textContent=K[idx][0]; }
+  };
+  document.getElementById('k2-next').onclick=function(){
+    idx=Math.floor(Math.random()*K.length); flipped=false;
+    card.style.background='#3B2E5A'; card.style.color='#FFD94D'; card.style.fontSize='3em'; card.textContent=K[idx][0];
+  };
+  document.getElementById('shikon-back').onclick=function(){mock.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});};
+  mock.scrollIntoView({behavior:'smooth'});
+}
+function openOmikuji(){
+  var F=[['大拍手','今日の舞台は、きっと心に残ります。早めに席へ。'],
+         ['拍手','良い場面に出会える日。周りの拍手に合わせて。'],
+         ['小拍手','静かに見守る日。30分だけでも十分です。'],
+         ['静かな拍手','行けない日も、心の中で拍手を。次の機会が楽しみです。'],
+         ['満場の拍手','誘った相手と、良い時間を分け合える日。']];
+  mock.innerHTML='<div class="mock" style="text-align:left"><b style="color:#3B2E5A;font-size:1.3em">観戦おみくじ</b><br>'
+   +'今日の拍手運を占います。'
+   +'<div id="om-out" style="margin:16px 0;text-align:center;font-size:1.8em;font-weight:bold;color:#3B2E5A">？</div>'
+   +'<div style="text-align:center"><button id="om-roll">おみくじを引く</button></div>'
+   +'<div id="om-msg" style="margin-top:12px;text-align:center"></div>'
+   +'<br><button class="sub" id="shikon-back">曼荼羅に戻る</button></div>';
+  var out=document.getElementById('om-out'), msg=document.getElementById('om-msg'), busy=false;
+  document.getElementById('om-roll').onclick=function(){
+    if(busy)return; busy=true; msg.textContent='';
+    var n=0, f=F[Math.floor(Math.random()*F.length)];
+    var timer=setInterval(function(){
+      out.textContent=F[Math.floor(Math.random()*F.length)][0];
+      if(++n>=14){ clearInterval(timer); out.textContent=f[0]; busy=false; msg.textContent=f[1]; }
+    },90);
+  };
+  document.getElementById('shikon-back').onclick=function(){mock.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});};
+  mock.scrollIntoView({behavior:'smooth'});
+}
+function openSashiire(){
+  var ITEMS=['部の希望を確認した（公式の窓口・案内で）','金額を競わない形にした','食品の場合はアレルギー・保管に配慮した',
+             '渡す相手と場所を公式に確認した','お礼を期待しない気持ちで用意した','会の名前で出す場合は役員に確認した'];
+  var html='<div class="mock" style="text-align:left"><b style="color:#3B2E5A;font-size:1.3em">差し入れの前に</b><br>'
+   +'差し入れは、部の希望に沿ってこそ。渡す前の確認リストです。'
+   +'<div style="background:#fff;border:2px solid #C9A86A;border-radius:12px;padding:14px;line-height:2.1;margin-top:12px">';
+  ITEMS.forEach(function(t){ html+='<label style="display:block"><input type="checkbox" class="s-check" style="transform:scale(1.4);margin-right:10px">'+t+'</label>'; });
+  html+='<span id="s-prog" style="color:#3B2E5A;font-weight:bold"></span></div>'
+   +'<br><button class="sub" id="shikon-back">曼荼羅に戻る</button></div>';
+  mock.innerHTML=html;
+  function prog(){
+    var all=document.querySelectorAll('.s-check'), done=0;
+    all.forEach(function(c){ if(c.checked)done++; });
+    document.getElementById('s-prog').textContent=done===all.length
+      ?'確認できました。静かな気持ちでお渡しください。':'（'+done+'／'+all.length+'）未確認の項目は、公式の窓口で確かめてからにしましょう。';
+  }
+  document.querySelectorAll('.s-check').forEach(function(c){ c.onchange=prog; });
+  prog();
+  document.getElementById('shikon-back').onclick=function(){mock.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});};
+  mock.scrollIntoView({behavior:'smooth'});
+}
+function openIkenai(){
+  var MSG=['今日は行けませんが、心の中で拍手を送ります。学生の皆さんの舞台が、良いものになりますように。',
+           '会場には行けませんが、結果と様子を楽しみにしています。静かに見守っています。',
+           '行けない日も、紫紺の拍手は届くと信じています。次の機会には、となりの席で。'];
+  var pat=0;
+  mock.innerHTML='<div class="mock" style="text-align:left"><b style="color:#3B2E5A;font-size:1.3em">行けない日の拍手</b><br>'
+   +'行けない日にも、拍手の気持ちを言葉に。'
+   +'<div id="i-out" style="margin-top:14px"></div>'
+   +'<div style="margin-top:12px"><button id="i-next">別パターン</button></div>'
+   +'<br><button class="sub" id="shikon-back">曼荼羅に戻る</button></div>';
+  function show(){
+    var text=MSG[pat%MSG.length];
+    document.getElementById('i-out').innerHTML=cardBox('今日の拍手',text)
+      +'<button id="i-copy" style="margin-top:10px">この文をコピー</button> <span id="i-done" style="color:#3B2E5A;font-weight:bold"></span>';
+    document.getElementById('i-copy').onclick=function(){
+      function done(){document.getElementById('i-done').textContent='コピーしました';}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,done);}
+      else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');}catch(e){} ta.remove(); done();}
+    };
+  }
+  show();
+  document.getElementById('i-next').onclick=function(){ pat++; show(); };
   document.getElementById('shikon-back').onclick=function(){mock.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});};
   mock.scrollIntoView({behavior:'smooth'});
 }
