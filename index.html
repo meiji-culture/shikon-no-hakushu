@@ -107,6 +107,11 @@ document.querySelectorAll('.shikon .app').forEach(function(g){
       if(a.name==='はじめての持ち物帖'){ openMochimono(); return; }
       if(a.name==='拍手どき'){ openHakushu(); return; }
       if(a.name==='部めぐりすごろく'){ openSugoroku(); return; }
+      if(a.name==='見守り十か条'){ openJukkajo(); return; }
+      if(a.name==='今日のひと部'){ openKyo(); return; }
+      if(a.name==='ルールは30秒'){ openRule(); return; }
+      if(a.name==='予習は3分'){ openYoshu(); return; }
+      if(a.name==='ひとりでも大丈夫'){ openHitori(); return; }
       mock.innerHTML='<div class="mock"><b style="color:#3B2E5A;font-size:1.2em">'+a.name+'</b><br>'+a.intro+
         '<br><span style="color:#8A76B5">ここに「'+a.name+'」の中身が入ります（試作画面）</span>'+
         '<br><button class="sub" id="shikon-back">曼荼羅に戻る</button></div>';
@@ -514,6 +519,124 @@ function openSugoroku(){
       }
     },70);
   };
+  document.getElementById('shikon-back').onclick=function(){mock.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});};
+  mock.scrollIntoView({behavior:'smooth'});
+}
+
+function cardBox(title,body){
+  return '<div style="background:#fff;border:2px solid #C9A86A;border-radius:12px;padding:14px;line-height:1.9">'
+    +'<b style="color:#3B2E5A">'+title+'</b><br>'+body+'</div>';
+}
+function openHitori(){
+  var DATA={
+   '周りが知り合い同士に見える':'大丈夫です。会場の多くは、学生の家族や卒業生など、もともと一人で来ている人たちです。拍手は一人でも届きます。',
+   'ルールが分からない':'分からなくて大丈夫です。良いプレーには周りが拍手します。その拍手にそっと合わせれば十分です。「ルールは30秒」もどうぞ。',
+   '途中で帰りたくなったら':'区切りのよいところで、周囲に一礼して静かに。「30分だけ、どうぞ」の計画がおすすめです。',
+   '席の取り方が分からない':'通路側の席がおすすめです。出入りが楽で、全体も見渡せます。指定席の場合は公式案内に従ってください。',
+   '声を出すのが恥ずかしい':'声は出さなくて大丈夫です。静かな拍手こそ、この会の応援の形です。'
+  };
+  var opts=Object.keys(DATA).map(function(k){return '<option>'+k+'</option>';}).join('');
+  mock.innerHTML='<div class="mock" style="text-align:left"><b style="color:#3B2E5A;font-size:1.3em">ひとりでも大丈夫</b><br>'
+   +'初めての一人観戦・鑑賞の不安に、ひとつずつ答えます。'
+   +'<div style="margin:12px 0">不安なこと：<select id="o-q" style="font-size:1em;padding:6px;max-width:100%">'+opts+'</select></div>'
+   +'<button id="o-make">答えを見る</button><div id="o-out" style="margin-top:14px"></div>'
+   +'<br><button class="sub" id="shikon-back">曼荼羅に戻る</button></div>';
+  document.getElementById('o-make').onclick=function(){
+    var q=document.getElementById('o-q').value;
+    document.getElementById('o-out').innerHTML=cardBox(q,DATA[q]);
+  };
+  document.getElementById('shikon-back').onclick=function(){mock.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});};
+  mock.scrollIntoView({behavior:'smooth'});
+}
+function openYoshu(){
+  var DATA={
+   '球技':['両チームの色を覚える','注目はボールを持っていない選手の動き','交代選手への拍手を忘れずに'],
+   '格闘・武道':['礼の所作を見る','組み合う前の呼吸に注目','勝敗のあとの振る舞いまで見る'],
+   '演劇・舞台':['あらすじは結末の手前まで','役名を3人だけ覚える','照明と音響の変化に注目'],
+   '音楽':['曲目と作曲者を確認','楽器の並びを眺める','指揮者の手の動きを見る'],
+   '落語・演芸':['演者の名前と師匠を確認','枕と本題の境目を楽しむ','サゲのあとの余韻を味わう'],
+   '展示':['テーマを一言でつかむ','気になる作品を3つ決める','作者の言葉を先に読む']
+  };
+  var opts=Object.keys(DATA).map(function(k){return '<option>'+k+'</option>';}).join('');
+  mock.innerHTML='<div class="mock" style="text-align:left"><b style="color:#3B2E5A;font-size:1.3em">予習は3分</b><br>'
+   +'行く前の3分で、見るポイントを3つだけ。'
+   +'<div style="margin:12px 0">ジャンル：<select id="y-g" style="font-size:1em;padding:6px">'+opts+'</select></div>'
+   +'<button id="y-make">3分の予習をする</button><div id="y-out" style="margin-top:14px"></div>'
+   +'<br><button class="sub" id="shikon-back">曼荼羅に戻る</button></div>';
+  document.getElementById('y-make').onclick=function(){
+    var g=document.getElementById('y-g').value;
+    document.getElementById('y-out').innerHTML=cardBox(g+'の予習','・'+DATA[g].join('<br>・')
+      +'<br><span style="color:#8A76B5">出演者・日程などの公式情報は、主催者の案内で確認してください。</span>');
+  };
+  document.getElementById('shikon-back').onclick=function(){mock.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});};
+  mock.scrollIntoView({behavior:'smooth'});
+}
+function openRule(){
+  var DATA={
+   'ラグビー':'ボールを前に投げてはいけません。前に進むには、ボールを持って走るか、後ろへパスします。相手陣地の奥にボールを置けばトライ（5点）。体をぶつけ合う競技なので、倒れた選手が起き上がるまで静かに見守ります。',
+   'サッカー':'手を使えるのはゴールキーパーだけ。相手ゴールにボールを入れれば1点です。反則の場所や重さで、フリーキックやペナルティーキックになります。',
+   '野球':'打って塁を一周してホームに戻れば1点。3アウトで攻守交代、9回まで行います。ストライク3つで三振、ボール4つで四球です。',
+   'バスケットボール':'リングにボールを入れれば2点、遠い位置からは3点、フリースローは1点。24秒以内にシュートしなければなりません。',
+   'バレーボール':'3回以内で相手コートに返します。ボールを落とした側が失点です。ラリーの長さが盛り上がりどころです。',
+   '柔道':'相手を投げて背中をつければ一本で勝ち。抑え込みの時間でも決まります。礼に始まり礼に終わる競技です。',
+   '駅伝':'区間ごとにたすきをつなぐ長距離リレー。順位だけでなく、区間記録への挑戦も見どころです。最後の選手がゴールするまで拍手を。'
+  };
+  var opts=Object.keys(DATA).map(function(k){return '<option>'+k+'</option>';}).join('');
+  mock.innerHTML='<div class="mock" style="text-align:left"><b style="color:#3B2E5A;font-size:1.3em">ルールは30秒</b><br>'
+   +'30秒で読める、あらましだけのルールです。細部は公式案内や実況でどうぞ。'
+   +'<div style="margin:12px 0">競技：<select id="r-g" style="font-size:1em;padding:6px">'+opts+'</select></div>'
+   +'<button id="r-make">30秒で読む</button><div id="r-out" style="margin-top:14px"></div>'
+   +'<br><button class="sub" id="shikon-back">曼荼羅に戻る</button></div>';
+  document.getElementById('r-make').onclick=function(){
+    var g=document.getElementById('r-g').value;
+    document.getElementById('r-out').innerHTML=cardBox(g,DATA[g]);
+  };
+  document.getElementById('shikon-back').onclick=function(){mock.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});};
+  mock.scrollIntoView({behavior:'smooth'});
+}
+function openKyo(){
+  var CLUBS=['ラグビー部','サッカー部','野球部','柔道部','剣道部','相撲部','水泳部','陸上競技部','バスケットボール部','バレーボール部',
+             '吹奏楽部','管弦楽部','合唱部','演劇部','落語研究会','写真部','映画研究会','書道部','美術部','ボードセーリング部','スキー部','ゴルフ部','テニス部','卓球部'];
+  mock.innerHTML='<div class="mock" style="text-align:left"><b style="color:#3B2E5A;font-size:1.3em">今日のひと部</b><br>'
+   +'今日出会う部を、ひとつだけ。'
+   +'<div id="k-out" style="margin:16px 0;text-align:center;font-size:1.6em;font-weight:bold;color:#3B2E5A">？</div>'
+   +'<div style="text-align:center"><button id="k-roll">今日のひと部を引く</button></div>'
+   +'<div id="k-msg" style="margin-top:12px;text-align:center"></div>'
+   +'<br><button class="sub" id="shikon-back">曼荼羅に戻る</button></div>';
+  var out=document.getElementById('k-out'), msg=document.getElementById('k-msg'), busy=false;
+  document.getElementById('k-roll').onclick=function(){
+    if(busy)return; busy=true; msg.textContent='';
+    var n=0, target=CLUBS[Math.floor(Math.random()*CLUBS.length)];
+    var timer=setInterval(function(){
+      out.textContent=CLUBS[Math.floor(Math.random()*CLUBS.length)];
+      if(++n>=16){ clearInterval(timer); out.textContent=target; busy=false;
+        msg.innerHTML='今日は「'+target+'」の日。公式の予定を調べて、次の舞台に拍手を届けましょう。'; }
+    },80);
+  };
+  document.getElementById('shikon-back').onclick=function(){mock.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});};
+  mock.scrollIntoView({behavior:'smooth'});
+}
+function openJukkajo(){
+  var TEN=['主役は学生。私たちは拍手の席から','勝敗より先に、挑戦に拍手を','相手にも同じ拍手を','声より拍手、圧力より見守り',
+           '差し入れは部の希望と公式の窓口で','写真は可否を確認してから','SNSでは学生を主役に、推測は書かない',
+           '行けない日は、心の中で拍手を','誘うときは、断りやすい言葉で','帰り道まで、元気な拍手で'];
+  var html='<div class="mock" style="text-align:left"><b style="color:#3B2E5A;font-size:1.3em">見守り十か条</b><br>'
+   +'静かなる応援の約束ごとです。読んだらチェックをどうぞ。'
+   +'<div style="background:#fff;border:2px solid #C9A86A;border-radius:12px;padding:14px;line-height:2.1;margin-top:12px">';
+  TEN.forEach(function(t,i){
+    html+='<label style="display:block"><input type="checkbox" class="j-check" style="transform:scale(1.4);margin-right:10px">'
+      +(['一','二','三','四','五','六','七','八','九','十'][i])+'、'+t+'</label>';
+  });
+  html+='<span id="j-prog" style="color:#3B2E5A;font-weight:bold"></span></div>'
+   +'<br><button class="sub" id="shikon-back">曼荼羅に戻る</button></div>';
+  mock.innerHTML=html;
+  function prog(){
+    var all=document.querySelectorAll('.j-check'), done=0;
+    all.forEach(function(c){ if(c.checked)done++; });
+    document.getElementById('j-prog').textContent=done===10?'十か条、読み終えました。今日も静かな拍手を。':'（'+done+'／10）';
+  }
+  document.querySelectorAll('.j-check').forEach(function(c){ c.onchange=prog; });
+  prog();
   document.getElementById('shikon-back').onclick=function(){mock.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});};
   mock.scrollIntoView({behavior:'smooth'});
 }
