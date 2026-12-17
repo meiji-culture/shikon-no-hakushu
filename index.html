@@ -328,18 +328,10 @@ function renderArchive(){
    +(notices?'<br><b>お知らせ</b><br>'+notices:'')
    +'<br><b>アーカイブ（二軍）</b><br>'+arch
    +'<br><b>候補生（次にデビューする順）</b><br>'+cands
-   +'<br><button class="sub" id="shikon-sim1">試しに1日進める</button> '
-   +'<button class="sub" id="shikon-sim">試しに1ヶ月進める</button> '
-   +'<button class="sub" id="shikon-reset">記録をリセット</button>';
+   +'<br><button class="sub" id="shikon-reset">記録をリセット</button>';
   document.querySelectorAll('.arch-open').forEach(function(b){
     b.onclick=function(){ openArchived(b.getAttribute('data-name')); }; });
-  document.getElementById('shikon-sim1').onclick=function(){ state.offset+=DAY; saveState(); renderArchive(); };
-  document.getElementById('shikon-sim').onclick=function(){ state.offset+=31*DAY; saveState(); checkArchive(); };
   document.getElementById('shikon-reset').onclick=function(){ STORE.clear(); location.reload(); };
-}
-checkArchive(); };
-  document.getElementById('shikon-reset').onclick=function(){
-    STORE.clear(); location.reload(); };
 }
 checkArchive();
 
