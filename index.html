@@ -13,8 +13,27 @@
 .shikon .catch{font-size:1.2em;line-height:1.75;text-align:center;color:#FFD94D;font-weight:bold;background:rgba(59,46,90,.94);width:fit-content;margin-left:auto;margin-right:auto;padding:10px 26px;border-radius:16px;margin:4px 0 10px}
 .shikon .panel{font-size:1.15em;line-height:1.7;background:#fff;border:2px solid #C9BCDD;border-radius:14px;padding:14px 18px;margin-top:12px}
 .shikon .panel b{color:#3B2E5A;font-size:1.15em}
+.shikon .panel-head{color:#3B2E5A;font-weight:bold;font-size:1.05em;margin-bottom:4px}
+.shikon .mandala-hint{max-width:640px;margin:14px auto 0;text-align:center;line-height:1.7;color:#3B2E5A;background:rgba(255,255,255,.94);border-radius:14px;padding:8px 18px}
+.shikon .mandala-hint b{color:#3B2E5A}
 .shikon .origin{font-size:1em;line-height:1.8;background:#fff;border:2px solid #E8C766;border-radius:14px;padding:12px 18px;margin-top:12px;text-align:left}
 .shikon .origin b{color:#3B2E5A}
+.shikon .fan-exp{background:#FBF8FF;border:2px solid #E8C766;border-radius:14px;padding:12px 14px 14px;margin:12px 0;text-align:center}
+.shikon .fan-exp .fan-title{color:#3B2E5A;font-weight:bold;font-size:1.05em}
+.shikon .fan-exp .fan-lead{margin:2px 0 0}
+.shikon .fan-stage{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.shikon .fan-stage:active{cursor:grabbing}
+.shikon .fan-exp svg{filter:none;width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+.shikon .fan-caption{font-weight:bold;color:#3B2E5A;min-height:3.1em;display:flex;align-items:center;justify-content:center;line-height:1.55;padding:0 4px}
+.shikon .fan-steps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 4px}
+.shikon .fan-steps span{border:2px solid #C9BCDD;border-radius:999px;padding:3px 10px;color:#3B2E5A;background:#fff;font-size:.86em;white-space:nowrap}
+.shikon .fan-steps span.on{background:#3B2E5A;color:#fff;border-color:#E8C766;font-weight:bold}
+.shikon .fan-legend{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:.88em;color:#2E2445}
+.shikon .fan-legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:5px;vertical-align:-2px;border:1px solid rgba(59,46,90,.45)}
+.shikon .fan-exp input[type=range]{width:100%;max-width:520px;min-height:44px;accent-color:#3B2E5A;margin:0}
+.shikon .fan-hint{color:#8A76B5;font-size:.92em;margin:0}
+.shikon .fan-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.shikon .fan-btns button{margin-top:4px}
 .shikon .sector{color:#8A76B5;font-size:.85em;margin-left:8px}
 .shikon button{background:#3B2E5A;color:#fff;border:none;border-radius:999px;padding:10px 22px;margin-top:10px;cursor:pointer;font-size:.95em;min-height:44px}
 .shikon select,.shikon input[type=text],.shikon textarea{min-height:44px;font-size:16px}
@@ -71,10 +90,28 @@
 <div class="hissho"><b><svg viewBox="0 0 60 38" aria-hidden="true"><defs><clipPath id="hissho-ball"><path d="M4 19C14 6 46 6 56 19 46 32 14 32 4 19Z"/></clipPath></defs><path d="M4 19C14 6 46 6 56 19 46 32 14 32 4 19Z" fill="#3B2E5A"/><g clip-path="url(#hissho-ball)"><rect x="13" y="0" width="7" height="38" fill="#fff"/><rect x="40" y="0" width="7" height="38" fill="#fff"/></g><path d="M4 19C14 6 46 6 56 19 46 32 14 32 4 19Z" fill="none" stroke="#E8C766" stroke-width="2"/><path d="M24 19h12M27 15.5v7M30 15.5v7M33 15.5v7" stroke="#FFD94D" stroke-width="2" stroke-linecap="round"/></svg>必勝祈願</b><span>ラグビー部を、拍手で見守ります。準決勝は1月2日、決勝は1月10日です。</span></div>
 <div class="share-row"><button id="shikon-copy">紹介文とリンクをコピー</button><span id="shikon-copy-done" role="status" style="color:#3B2E5A;font-weight:bold;background:#fff;border-radius:999px;padding:6px 16px;display:none;line-height:1.6"></span></div><p class="share-guide"><b>お届けのしかた：</b>「紹介文とリンクをコピー」を押して、LINEやメールなどの送りたい相手の画面に貼り付けてください。</p>
 <div class="navi-lead"><b>今日・今週の明大生の試合や公演は、応援ナビで。会場の場所は、応援マップで。各部の公式ページは、リンク集で。</b><br>日程や会場を確認して、拍手の席へどうぞ。体育会・公認団体のホームページ、Instagram、Facebook、Xへの入口もこちらから。<br><span class="guide-row"><a class="navi-btn" href="https://meiji-culture.github.io/meiji-navi/" target="_blank" rel="noopener">めいじ応援ナビを開く →</a><a class="map-btn" href="https://meiji-culture.github.io/meiji-ouen-map/" target="_blank" rel="noopener">応援マップを開く →</a><a class="links-btn" href="https://meiji-culture.github.io/meiji-club-links/" target="_blank" rel="noopener">各部の公式リンク集を開く →</a></span></div>
-<div id="shikon-zoom" style="overflow:auto"><svg id="shikon-mandala" viewBox="-45 -15 1075 1030" role="img" aria-label="紫紺の拍手 曼荼羅図" style="width:100%;height:auto;display:block"><defs><pattern id="jersey" width="10" height="26" patternUnits="userSpaceOnUse"><rect width="10" height="13" fill="#FFFFFF"/><rect y="13" width="10" height="13" fill="#3B2E5A"/></pattern></defs><path class="wedge" data-s="0" style="cursor:pointer" d="M500,500 L154.9,154.9 A488,488 0 0 1 845.1,154.9 Z" fill="#F6F1FC" stroke="#D8CFE8" stroke-width="0.6"/><path class="wedge" data-s="1" style="cursor:pointer" d="M500,500 L845.1,154.9 A488,488 0 0 1 845.1,845.1 Z" fill="#E9DFF7" stroke="#D8CFE8" stroke-width="0.6"/><path class="wedge" data-s="2" style="cursor:pointer" d="M500,500 L845.1,845.1 A488,488 0 0 1 154.9,845.1 Z" fill="#F6F1FC" stroke="#D8CFE8" stroke-width="0.6"/><path class="wedge" data-s="3" style="cursor:pointer" d="M500,500 L154.9,845.1 A488,488 0 0 1 154.9,154.9 Z" fill="#E2D3F2" stroke="#D8CFE8" stroke-width="0.6"/><circle class="garland" cx="500" cy="500" r="488" fill="none" stroke="#E8C766" stroke-width="2"/><circle class="garland" cx="500" cy="500" r="450" fill="none" stroke="#E8C766" stroke-width="1.4"/><g class="sector" data-s="0" style="cursor:pointer"><rect x="439.5" y="323.0" width="121" height="54" rx="27" fill="#3B2E5A" stroke="#E8C766" stroke-width="1.2"/><text x="500.0" y="359.0" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">見守る</text></g><g class="app" data-i="0" transform="translate(261.9,172.3) rotate(54.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">見守り十か条</text></g><g class="app" data-i="1" transform="translate(374.8,114.8) rotate(72.0)" style="cursor:pointer"><rect x="-101.8" y="-30" width="203.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">見守りチェック</text></g><g class="app" data-i="2" transform="translate(500.0,95.0) rotate(-90.0)" style="cursor:pointer"><rect x="-101.8" y="-30" width="203.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">差し入れの前に</text></g><g class="app" data-i="3" transform="translate(625.2,114.8) rotate(-72.0)" style="cursor:pointer"><rect x="-114.0" y="-30" width="228.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">行けない日の拍手</text></g><g class="app" data-i="4" transform="translate(738.1,172.3) rotate(-54.0)" style="cursor:pointer"><rect x="-65.0" y="-30" width="130.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">拍手どき</text></g><g class="app" data-i="5" transform="translate(381.1,266.6) rotate(63.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">鑑賞の作法帖</text></g><g class="app" data-i="6" transform="translate(459.0,241.2) rotate(81.0)" style="cursor:pointer"><rect x="-77.2" y="-30" width="154.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">部から一言</text></g><g class="app" data-i="7" transform="translate(541.0,241.2) rotate(-81.0)" style="cursor:pointer"><rect x="-77.2" y="-30" width="154.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">部のあゆみ</text></g><g class="app" data-i="8" transform="translate(618.9,266.6) rotate(-63.0)" style="cursor:pointer"><rect x="-77.2" y="-30" width="154.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">舞台袖図鑑</text></g><g class="sector" data-s="1" style="cursor:pointer"><rect x="603.0" y="473.0" width="94" height="54" rx="27" fill="#3B2E5A" stroke="#E8C766" stroke-width="1.2"/><text x="650.0" y="509.0" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">共感</text></g><g class="app" data-i="9" transform="translate(827.7,261.9) rotate(-36.0)" style="cursor:pointer"><rect x="-126.2" y="-37" width="252.5" height="74" rx="37" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">30分だけ、どうぞ</text></g><g class="app" data-i="10" transform="translate(885.2,374.8) rotate(-18.0)" style="cursor:pointer"><rect x="-126.2" y="-30" width="252.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">はじめての持ち物帖</text></g><g class="app" data-i="11" transform="translate(905.0,500.0) rotate(0.0)" style="cursor:pointer"><rect x="-77.2" y="-30" width="154.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">予習は3分</text></g><g class="app" data-i="12" transform="translate(885.2,625.2) rotate(18.0)" style="cursor:pointer"><rect x="-101.8" y="-30" width="203.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">ルールは30秒</text></g><g class="app" data-i="13" transform="translate(827.7,738.1) rotate(36.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">会場の案内帳</text></g><g class="app" data-i="14" transform="translate(733.4,381.1) rotate(-27.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">やさしい画面</text></g><g class="app" data-i="15" transform="translate(758.8,459.0) rotate(-9.0)" style="cursor:pointer"><rect x="-77.2" y="-30" width="154.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">観戦ビンゴ</text></g><g class="app" data-i="16" transform="translate(758.8,541.0) rotate(9.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">観戦おみくじ</text></g><g class="app" data-i="17" transform="translate(733.4,618.9) rotate(27.0)" style="cursor:pointer"><rect x="-65.0" y="-30" width="130.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">紫紺川柳</text></g><g class="sector" data-s="2" style="cursor:pointer"><rect x="426.0" y="623.0" width="148" height="54" rx="27" fill="#3B2E5A" stroke="#E8C766" stroke-width="1.2"/><text x="500.0" y="659.0" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">つながる</text></g><g class="app" data-i="18" transform="translate(738.1,827.7) rotate(54.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">となりの席へ</text></g><g class="app" data-i="19" transform="translate(625.2,885.2) rotate(72.0)" style="cursor:pointer"><rect x="-114.0" y="-30" width="228.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">ひとりでも大丈夫</text></g><g class="app" data-i="20" transform="translate(500.0,905.0) rotate(90.0)" style="cursor:pointer"><rect x="-77.2" y="-30" width="154.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">紙の招待状</text></g><g class="app" data-i="21" transform="translate(374.8,885.2) rotate(288.0)" style="cursor:pointer"><rect x="-101.8" y="-30" width="203.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">一緒に行く人へ</text></g><g class="app" data-i="22" transform="translate(261.9,827.7) rotate(306.0)" style="cursor:pointer"><rect x="-126.2" y="-37" width="252.5" height="74" rx="37" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">行ける日、見つけた</text></g><g class="app" data-i="23" transform="translate(618.9,733.4) rotate(63.0)" style="cursor:pointer"><rect x="-77.2" y="-30" width="154.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">次の拍手へ</text></g><g class="app" data-i="24" transform="translate(541.0,758.8) rotate(81.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">私の観戦手帳</text></g><g class="app" data-i="25" transform="translate(459.0,758.8) rotate(279.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">思い出の半券</text></g><g class="app" data-i="26" transform="translate(381.1,733.4) rotate(297.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">季節の節目帖</text></g><g class="sector" data-s="3" style="cursor:pointer"><rect x="287.5" y="473.0" width="121" height="54" rx="27" fill="#3B2E5A" stroke="#E8C766" stroke-width="1.2"/><text x="348.0" y="509.0" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">ひとつ</text></g><g class="app" data-i="27" transform="translate(172.3,738.1) rotate(324.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">今日のひと部</text></g><g class="app" data-i="28" transform="translate(114.8,625.2) rotate(342.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">知らない部へ</text></g><g class="app" data-i="29" transform="translate(95.0,500.0) rotate(360.0)" style="cursor:pointer"><rect x="-126.2" y="-30" width="252.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">小さな部も、どうぞ</text></g><g class="app" data-i="30" transform="translate(114.8,374.8) rotate(378.0)" style="cursor:pointer"><rect x="-101.8" y="-30" width="203.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">シルエット当て</text></g><g class="app" data-i="31" transform="translate(172.3,261.9) rotate(396.0)" style="cursor:pointer"><rect x="-101.8" y="-30" width="203.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">○×で覚える部</text></g><g class="app" data-i="32" transform="translate(266.6,618.9) rotate(333.0)" style="cursor:pointer"><rect x="-77.2" y="-30" width="154.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">紫紺かるた</text></g><g class="app" data-i="33" transform="translate(241.2,541.0) rotate(351.0)" style="cursor:pointer"><rect x="-114.0" y="-30" width="228.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">部めぐりすごろく</text></g><g class="app" data-i="34" transform="translate(241.2,459.0) rotate(369.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">音で当てる部</text></g><g class="app" data-i="35" transform="translate(266.6,381.1) rotate(387.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">公式の窓口へ</text></g><circle id="center-circle" cx="500" cy="500" r="92" fill="#3B2E5A" stroke="#E8C766" stroke-width="2"/><text x="500" y="488" text-anchor="middle" font-size="34" font-weight="bold" fill="#fff" font-family="serif">紫紺の拍手</text><text x="500" y="522" text-anchor="middle" font-size="17" fill="#E8DEF7">主役は学生</text><text x="500" y="548" text-anchor="middle" font-size="15" fill="#E8DEF7">私たちは拍手の席から</text></svg></div><div style="text-align:center"><button id="shikon-roulette">ルーレットで選ぶ</button> <button class="sub" id="shikon-zoom-btn" style="display:none">全体に戻る</button></div>
+<p class="mandala-hint"><b>各アプリ名を押すと、すぐ下にそのアプリの紹介が出ます。</b></p>
+<div id="shikon-zoom" style="overflow:auto"><svg id="shikon-mandala" viewBox="-45 -15 1075 1030" role="img" aria-label="紫紺の拍手 曼荼羅図" style="width:100%;height:auto;display:block"><defs><pattern id="jersey" width="10" height="26" patternUnits="userSpaceOnUse"><rect width="10" height="13" fill="#FFFFFF"/><rect y="13" width="10" height="13" fill="#3B2E5A"/></pattern></defs><path class="wedge" data-s="0" style="cursor:pointer" d="M500,500 L154.9,154.9 A488,488 0 0 1 845.1,154.9 Z" fill="#F6F1FC" stroke="#D8CFE8" stroke-width="0.6"/><path class="wedge" data-s="1" style="cursor:pointer" d="M500,500 L845.1,154.9 A488,488 0 0 1 845.1,845.1 Z" fill="#E9DFF7" stroke="#D8CFE8" stroke-width="0.6"/><path class="wedge" data-s="2" style="cursor:pointer" d="M500,500 L845.1,845.1 A488,488 0 0 1 154.9,845.1 Z" fill="#F6F1FC" stroke="#D8CFE8" stroke-width="0.6"/><path class="wedge" data-s="3" style="cursor:pointer" d="M500,500 L154.9,845.1 A488,488 0 0 1 154.9,154.9 Z" fill="#E2D3F2" stroke="#D8CFE8" stroke-width="0.6"/><circle class="garland" cx="500" cy="500" r="488" fill="none" stroke="#E8C766" stroke-width="2"/><circle class="garland" cx="500" cy="500" r="450" fill="none" stroke="#E8C766" stroke-width="1.4"/><g class="sector" data-s="0" style="cursor:pointer"><rect x="439.5" y="323.0" width="121" height="54" rx="27" fill="#3B2E5A" stroke="#E8C766" stroke-width="1.2"/><text x="500.0" y="359.0" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">見守る</text></g><g class="app" data-i="0" transform="translate(261.9,172.3) rotate(54.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">見守り十か条</text></g><g class="app" data-i="1" transform="translate(374.8,114.8) rotate(72.0)" style="cursor:pointer"><rect x="-101.8" y="-30" width="203.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">見守りチェック</text></g><g class="app" data-i="2" transform="translate(500.0,95.0) rotate(-90.0)" style="cursor:pointer"><rect x="-101.8" y="-30" width="203.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">差し入れの前に</text></g><g class="app" data-i="3" transform="translate(625.2,114.8) rotate(-72.0)" style="cursor:pointer"><rect x="-114.0" y="-30" width="228.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">行けない日の拍手</text></g><g class="app" data-i="4" transform="translate(738.1,172.3) rotate(-54.0)" style="cursor:pointer"><rect x="-65.0" y="-30" width="130.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">拍手どき</text></g><g class="app" data-i="5" transform="translate(381.1,266.6) rotate(63.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">鑑賞の作法帖</text></g><g class="app" data-i="6" transform="translate(459.0,241.2) rotate(81.0)" style="cursor:pointer"><rect x="-77.2" y="-30" width="154.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">部から一言</text></g><g class="app" data-i="7" transform="translate(541.0,241.2) rotate(-81.0)" style="cursor:pointer"><rect x="-77.2" y="-30" width="154.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">部のあゆみ</text></g><g class="app" data-i="8" transform="translate(618.9,266.6) rotate(-63.0)" style="cursor:pointer"><rect x="-77.2" y="-30" width="154.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">舞台袖図鑑</text></g><g class="sector" data-s="1" style="cursor:pointer"><rect x="603.0" y="473.0" width="94" height="54" rx="27" fill="#3B2E5A" stroke="#E8C766" stroke-width="1.2"/><text x="650.0" y="509.0" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">共感</text></g><g class="app" data-i="9" transform="translate(827.7,261.9) rotate(-36.0)" style="cursor:pointer"><rect x="-126.2" y="-37" width="252.5" height="74" rx="37" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">30分だけ、どうぞ</text></g><g class="app" data-i="10" transform="translate(885.2,374.8) rotate(-18.0)" style="cursor:pointer"><rect x="-126.2" y="-30" width="252.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">はじめての持ち物帖</text></g><g class="app" data-i="11" transform="translate(905.0,500.0) rotate(0.0)" style="cursor:pointer"><rect x="-77.2" y="-30" width="154.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">予習は3分</text></g><g class="app" data-i="12" transform="translate(885.2,625.2) rotate(18.0)" style="cursor:pointer"><rect x="-101.8" y="-30" width="203.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">ルールは30秒</text></g><g class="app" data-i="13" transform="translate(827.7,738.1) rotate(36.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">会場の案内帳</text></g><g class="app" data-i="14" transform="translate(733.4,381.1) rotate(-27.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">やさしい画面</text></g><g class="app" data-i="15" transform="translate(758.8,459.0) rotate(-9.0)" style="cursor:pointer"><rect x="-77.2" y="-30" width="154.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">観戦ビンゴ</text></g><g class="app" data-i="16" transform="translate(758.8,541.0) rotate(9.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">観戦おみくじ</text></g><g class="app" data-i="17" transform="translate(733.4,618.9) rotate(27.0)" style="cursor:pointer"><rect x="-65.0" y="-30" width="130.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">紫紺川柳</text></g><g class="sector" data-s="2" style="cursor:pointer"><rect x="426.0" y="623.0" width="148" height="54" rx="27" fill="#3B2E5A" stroke="#E8C766" stroke-width="1.2"/><text x="500.0" y="659.0" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">つながる</text></g><g class="app" data-i="18" transform="translate(738.1,827.7) rotate(54.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">となりの席へ</text></g><g class="app" data-i="19" transform="translate(625.2,885.2) rotate(72.0)" style="cursor:pointer"><rect x="-114.0" y="-30" width="228.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">ひとりでも大丈夫</text></g><g class="app" data-i="20" transform="translate(500.0,905.0) rotate(90.0)" style="cursor:pointer"><rect x="-77.2" y="-30" width="154.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">紙の招待状</text></g><g class="app" data-i="21" transform="translate(374.8,885.2) rotate(288.0)" style="cursor:pointer"><rect x="-101.8" y="-30" width="203.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">一緒に行く人へ</text></g><g class="app" data-i="22" transform="translate(261.9,827.7) rotate(306.0)" style="cursor:pointer"><rect x="-126.2" y="-37" width="252.5" height="74" rx="37" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">行ける日、見つけた</text></g><g class="app" data-i="23" transform="translate(618.9,733.4) rotate(63.0)" style="cursor:pointer"><rect x="-77.2" y="-30" width="154.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">次の拍手へ</text></g><g class="app" data-i="24" transform="translate(541.0,758.8) rotate(81.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">私の観戦手帳</text></g><g class="app" data-i="25" transform="translate(459.0,758.8) rotate(279.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">思い出の半券</text></g><g class="app" data-i="26" transform="translate(381.1,733.4) rotate(297.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">季節の節目帖</text></g><g class="sector" data-s="3" style="cursor:pointer"><rect x="287.5" y="473.0" width="121" height="54" rx="27" fill="#3B2E5A" stroke="#E8C766" stroke-width="1.2"/><text x="348.0" y="509.0" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">ひとつ</text></g><g class="app" data-i="27" transform="translate(172.3,738.1) rotate(324.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">今日のひと部</text></g><g class="app" data-i="28" transform="translate(114.8,625.2) rotate(342.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">知らない部へ</text></g><g class="app" data-i="29" transform="translate(95.0,500.0) rotate(360.0)" style="cursor:pointer"><rect x="-126.2" y="-30" width="252.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">小さな部も、どうぞ</text></g><g class="app" data-i="30" transform="translate(114.8,374.8) rotate(378.0)" style="cursor:pointer"><rect x="-101.8" y="-30" width="203.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">シルエット当て</text></g><g class="app" data-i="31" transform="translate(172.3,261.9) rotate(396.0)" style="cursor:pointer"><rect x="-101.8" y="-30" width="203.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">○×で覚える部</text></g><g class="app" data-i="32" transform="translate(266.6,618.9) rotate(333.0)" style="cursor:pointer"><rect x="-77.2" y="-30" width="154.5" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">紫紺かるた</text></g><g class="app" data-i="33" transform="translate(241.2,541.0) rotate(351.0)" style="cursor:pointer"><rect x="-114.0" y="-30" width="228.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">部めぐりすごろく</text></g><g class="app" data-i="34" transform="translate(241.2,459.0) rotate(369.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">音で当てる部</text></g><g class="app" data-i="35" transform="translate(266.6,381.1) rotate(387.0)" style="cursor:pointer"><rect x="-89.5" y="-30" width="179.0" height="60" rx="30" fill="#fff" stroke="#C9A86A" stroke-width="1.1"/><text x="0" y="8.5" text-anchor="middle" font-size="24" font-weight="bold" fill="#3B2E5A">公式の窓口へ</text></g><circle id="center-circle" cx="500" cy="500" r="92" fill="#3B2E5A" stroke="#E8C766" stroke-width="2"/><text x="500" y="488" text-anchor="middle" font-size="34" font-weight="bold" fill="#fff" font-family="serif">紫紺の拍手</text><text x="500" y="522" text-anchor="middle" font-size="17" fill="#E8DEF7">主役は学生</text><text x="500" y="548" text-anchor="middle" font-size="15" fill="#E8DEF7">私たちは拍手の席から</text></svg></div>
+<div class="panel" id="shikon-panel"><div class="panel-head">選んだアプリの紹介</div><div id="shikon-panel-body">各アプリ名を押すと、ここにそのアプリの紹介が出ます。</div></div>
+<div id="shikon-mock"></div>
+<div style="text-align:center"><button id="shikon-roulette">ルーレットで選ぶ</button> <button class="sub" id="shikon-zoom-btn" style="display:none">全体に戻る</button></div>
+<div class="origin"><b>なぜ、ここに明大の研究を？ ―「輪になる4本、伸びる1本」</b><br>紫紺の拍手は、「見守る・共感・つながる・ひとつ」の4つの価値を、曼荼羅の輪に並べたものです。<br>総合数理学部の宮下芳明教授の作品「輪になる4本、伸びる1本」（第18回錯視・錯聴コンテスト2026入賞）は、同じ形の4本のレールが輪になり、そのうち1本を手前に移すと伸びて見える錯視です。<br>別々の4つが並ぶと輪になり、一つが伸びて見える——私たちはこの姿に、4つの価値の輪と、拍手に支えられて学生が伸びていく姿を重ねて見ています。だから、明治の研究成果としてここで紹介しています。
+<div class="fan-exp" id="fan-exp">
+<div class="fan-title">体感してみましょう ― 四つの扇</div>
+<p class="fan-lead">4つの扇は、みな同じ形です。本当に同じ長さでしょうか。動かして確かめてみてください。</p>
+<div class="fan-stage" id="fan-stage" role="img" aria-label="四つの扇の錯視体験。輪になった扇がほどけ、黄色い扇が長く見え、重ねると同じ長さだと分かります">
+<svg id="fan-svg" viewBox="28 0 304 280" aria-hidden="true"></svg>
+</div>
+<div class="fan-caption" id="fan-caption" aria-live="polite"></div>
+<div class="fan-steps" id="fan-steps"><span>① 輪になる</span><span>② 長く見える？</span><span>③ 重ねてみる</span></div>
+<div class="fan-legend"><span><i style="background:#3B2E5A"></i>見守る</span><span><i style="background:#7A63A8"></i>共感</span><span><i style="background:#B7A6D9"></i>つながる</span><span><i style="background:#FFD94D"></i>ひとつ</span></div>
+<input type="range" id="fan-slider" min="0" max="1000" value="0" step="1" aria-label="四つの扇を動かすつまみ">
+<p class="fan-hint">扇の画面を左右になぞっても、下のつまみを動かしても、自由に動かせます。</p>
+<div class="fan-btns"><button id="fan-play" type="button">▶ 自動で見る（15秒ほど）</button><button class="sub" id="fan-reset" type="button">最初から</button></div>
+</div>
+<a href="http://www.meiji.ac.jp/koho/press/2026/eks62l000000fzva.html" target="_blank" rel="noopener" style="color:#3B2E5A;font-weight:bold">出典：明治大学公式発表 ↗</a><br><span style="color:#8A76B5;font-size:.92em">※作品の写真・動画は使わず、仕組みだけを借りて紹介しています。</span></div>
 <div class="origin"><b>4つのグループについて</b><br>この曼荼羅を「見守る・共感・つながる・ひとつ」の4つのグループに分けたのは、10月25日の課外活動応援報告会で、応援達人たちの発表から炙り出された「応援の価値」のキーワードだからです。</div>
-<div class="panel" id="shikon-panel"><b>曼荼羅のアプリ名を押すと、紹介文が出ます。</b></div>
-<div id="shikon-mock"></div><p class="ver">スペース版 v22（2027-01-01）お正月版</p><div class="stripe bottom"></div>
+<p class="ver">スペース版 v28（2027-01-01）お正月版</p><div class="stripe bottom"></div>
 <script>
 (function(){
 var APPS=[{"sector": "見守る", "name": "見守り十か条", "intro": "主役は学生。距離感と声かけの心得をやさしく。"}, {"sector": "見守る", "name": "見守りチェック", "intro": "熱くなりすぎていないか、静かに振り返る自己点検。"}, {"sector": "見守る", "name": "差し入れの前に", "intro": "部の希望と公式窓口を確認してから。金額は競わない。"}, {"sector": "見守る", "name": "行けない日の拍手", "intro": "行けない日も応援。公式配信と後日の報告への入口。"}, {"sector": "見守る", "name": "拍手どき", "intro": "拍手してよい場面、静かにする場面を競技・演目別に。"}, {"sector": "見守る", "name": "鑑賞の作法帖", "intro": "演劇・音楽・展示の楽しみ方と、拍手の余韻の守り方。"}, {"sector": "見守る", "name": "部から一言", "intro": "部が「観てほしい点」を伝える、公式窓口経由の掲示。"}, {"sector": "見守る", "name": "部のあゆみ", "intro": "公式資料に基づく沿革と、名前の由来をたどる。"}, {"sector": "見守る", "name": "舞台袖図鑑", "intro": "マネージャーや舞台係など、裏方の仕事を紹介。"}, {"sector": "共感", "name": "30分だけ、どうぞ", "intro": "全部見なくて大丈夫。短時間でも楽しめる区切り方を。"}, {"sector": "共感", "name": "はじめての持ち物帖", "intro": "初めての観戦の持ち物と服装を、季節と会場に合わせて。"}, {"sector": "共感", "name": "予習は3分", "intro": "見るポイントを3つだけ。知ってから行くと、景色が変わります。"}, {"sector": "共感", "name": "ルールは30秒", "intro": "競技の基本と用語を、30秒でつかめる早見表に。"}, {"sector": "共感", "name": "会場の案内帳", "intro": "トイレ・休憩・再入場・撮影ルールなど、公式情報をまとめて。"}, {"sector": "共感", "name": "やさしい画面", "intro": "高齢の方にも読みやすく、周囲の迷惑にならない表示。"}, {"sector": "共感", "name": "観戦ビンゴ", "intro": "円陣、交代、礼。見つける楽しみで、もう一度行きたくなる。"}, {"sector": "共感", "name": "観戦おみくじ", "intro": "今日はどこを見る？ 視点をひとつ授かる小さな遊び。"}, {"sector": "共感", "name": "紫紺川柳", "intro": "日常の小さな楽しみ。言葉遊びで部を覚える。"}, {"sector": "つながる", "name": "となりの席へ", "intro": "圧力にならない誘い文を、そのまま送れる形で。"}, {"sector": "つながる", "name": "ひとりでも大丈夫", "intro": "一人で行く不安に答える、初めての一日の歩き方。"}, {"sector": "つながる", "name": "紙の招待状", "intro": "スマホが苦手な家族にも渡せる、印刷できるしおり。"}, {"sector": "つながる", "name": "一緒に行く人へ", "intro": "初めて一緒に行く人へ、競技と団体を1画面で説明。"}, {"sector": "つながる", "name": "行ける日、見つけた", "intro": "自分の空き日に合う試合・公演を、カレンダーから。"}, {"sector": "つながる", "name": "次の拍手へ", "intro": "同じ団体の次の公式予定へ、静かに案内する。"}, {"sector": "つながる", "name": "私の観戦手帳", "intro": "行った日と感想を、自分の端末の中だけに残す。"}, {"sector": "つながる", "name": "思い出の半券", "intro": "名前の入らない記念画像を、その場で作って残す。"}, {"sector": "つながる", "name": "季節の節目帖", "intro": "卒業・引退・新シーズン。節目の公式案内を集めて。"}, {"sector": "ひとつ", "name": "今日のひと部", "intro": "毎日ひとつの部と出会い、公式ページへつながる。"}, {"sector": "ひとつ", "name": "知らない部へ", "intro": "同好会・文化系のジャンル地図から、新しい世界へ。"}, {"sector": "ひとつ", "name": "小さな部も、どうぞ", "intro": "登録順・五十音順で公平に並べる、小さな団体の入口。"}, {"sector": "ひとつ", "name": "シルエット当て", "intro": "シルエットから競技・楽器を当てる、入口のゲーム。"}, {"sector": "ひとつ", "name": "○×で覚える部", "intro": "ルールと用語を○×クイズで、観戦前に楽しく。"}, {"sector": "ひとつ", "name": "紫紺かるた", "intro": "各部の公式紹介で作る読み札。会合でも遊べます。"}, {"sector": "ひとつ", "name": "部めぐりすごろく", "intro": "体育会・文化系・同好会を巡りながら知るすごろく。"}, {"sector": "ひとつ", "name": "音で当てる部", "intro": "打球音や楽器の音から活動を当てる（許諾音源のみ）。"}, {"sector": "ひとつ", "name": "公式の窓口へ", "intro": "各団体の公式サイト・SNSへ、迷わずたどり着く。"}];
@@ -149,7 +186,7 @@ rouletteBtn.onclick=function(){
   tick();
 };
 
-var panel=document.getElementById('shikon-panel'), mock=document.getElementById('shikon-mock');
+var panel=document.getElementById('shikon-panel'), panelBody=document.getElementById('shikon-panel-body'), mock=document.getElementById('shikon-mock');
 document.querySelectorAll('.shikon .app').forEach(function(g){
   g.setAttribute('tabindex','0'); g.setAttribute('role','button');
   g.setAttribute('aria-label',APPS[+g.getAttribute('data-i')].name);
@@ -161,7 +198,7 @@ document.querySelectorAll('.shikon .app').forEach(function(g){
     g.classList.add('on');
     var a=APPS[+g.getAttribute('data-i')];
     mock.innerHTML='';
-    panel.innerHTML='<b>'+a.name+'</b><span class="sector">'+a.sector+'</span><br>'+a.intro+
+    panelBody.innerHTML='<b>'+a.name+'</b><span class="sector">'+a.sector+'</span><br>'+a.intro+
       '<br><button id="shikon-open">'+(FILLED.indexOf(a.name)>=0?'このアプリを開く':'準備中の画面を見る')+'</button>';
     panel.scrollIntoView({behavior:'smooth',block:'nearest'});
     document.getElementById('shikon-open').onclick=function(){ recordOpen(a.name);
@@ -1306,6 +1343,205 @@ function openMadoguchi(){
      '<a href="https://meiji-culture.github.io/meiji-navi/" target="_blank" rel="noopener">めいじ応援ナビ</a>（大会・公演の予定）<br>'
      +'<a href="https://meiji-culture.github.io/meiji-ouen-map/" target="_blank" rel="noopener">応援マップ</a>（会場の場所）<br>'
      +'<span style="color:#8A76B5">各部の公式サイト・公式SNSもあわせて確認してください。日時・会場の最終確認は主催者の公式案内が正です。</span>'),null);
+}
+})();
+</script>
+<script>
+(function(){
+var svg=document.getElementById('fan-svg');
+if(!svg) return;
+var NS='http://www.w3.org/2000/svg';
+var FANS=[
+ {name:'見守る', fill:'#3B2E5A', stroke:'#E8C766', text:'#FFFFFF', halo:'#3B2E5A'},
+ {name:'共感',   fill:'#7A63A8', stroke:'#3B2E5A', text:'#FFFFFF', halo:'#7A63A8'},
+ {name:'つながる',fill:'#B7A6D9', stroke:'#7A63A8', text:'#2E2445', halo:'#FFFFFF'},
+ {name:'ひとつ', fill:'#FFD94D', stroke:'#B8860B', text:'#5A3E00', halo:'#FFFFFF'}
+];
+var R_OUT=96, R_IN=60, HALF=42*Math.PI/180, CENT=74;
+function pt(r,a){ return (r*Math.sin(a)).toFixed(1)+','+(-r*Math.cos(a)).toFixed(1); }
+var d='M'+pt(R_OUT,-HALF)+' A'+R_OUT+','+R_OUT+' 0 0 1 '+pt(R_OUT,HALF)
+     +' L'+pt(R_IN,HALF)+' A'+R_IN+','+R_IN+' 0 0 0 '+pt(R_IN,-HALF)+' Z';
+/* 長さを比べる上辺（外側の弧）：4つとも同じ太い黄色でそろえる */
+var dTop='M'+pt(R_OUT,-HALF)+' A'+R_OUT+','+R_OUT+' 0 0 1 '+pt(R_OUT,HALF);
+var guide=document.createElementNS(NS,'circle');
+guide.setAttribute('cx',180); guide.setAttribute('cy',140); guide.setAttribute('r',R_OUT);
+guide.setAttribute('fill','none'); guide.setAttribute('stroke','#C9A86A');
+guide.setAttribute('stroke-width','1.6'); guide.setAttribute('stroke-dasharray','5 6');
+svg.appendChild(guide);
+var els=FANS.map(function(f){
+  var g=document.createElementNS(NS,'g');
+  var p=document.createElementNS(NS,'path');
+  p.setAttribute('d',d); p.setAttribute('fill',f.fill);
+  p.setAttribute('stroke',f.stroke); p.setAttribute('stroke-width','2');
+  p.setAttribute('stroke-linejoin','round');
+  g.appendChild(p);
+  /* 黄色が背景や黄色い扇にも埋もれないよう、細い紫紺の縁取りを下に敷く */
+  var topUnder=document.createElementNS(NS,'path');
+  topUnder.setAttribute('d',dTop); topUnder.setAttribute('fill','none');
+  topUnder.setAttribute('stroke','#3B2E5A'); topUnder.setAttribute('stroke-width','10');
+  topUnder.setAttribute('pointer-events','none');
+  g.appendChild(topUnder);
+  var top=document.createElementNS(NS,'path');
+  top.setAttribute('d',dTop); top.setAttribute('fill','none');
+  top.setAttribute('stroke','#FFC400'); top.setAttribute('stroke-width','7');
+  top.setAttribute('pointer-events','none');
+  g.appendChild(top);
+  svg.appendChild(g);
+  var tx=document.createElementNS(NS,'text');
+  tx.textContent=f.name;
+  tx.setAttribute('text-anchor','middle'); tx.setAttribute('font-size','17');
+  tx.setAttribute('font-weight','bold'); tx.setAttribute('fill',f.text);
+  tx.setAttribute('style','paint-order:stroke;stroke:'+f.halo+';stroke-width:3.5px;pointer-events:none');
+  svg.appendChild(tx);
+  return {g:g,path:p,top:top,topUnder:topUnder,label:tx};
+});
+function pose(cx,cy,rot,lx,ly,fillOp,labelOp){
+  return {cx:cx,cy:cy,rot:rot,lx:lx,ly:ly,fillOp:fillOp,labelOp:labelOp};
+}
+var ROW_Y=[44,98,152,206], ROW_X=[216,192,168,144];
+var P0=FANS.map(function(f,i){
+  var a=i*Math.PI/2;
+  return pose(180,140,i*90,180+118*Math.sin(a),140-118*Math.cos(a)+(i===2?6:5),1,1);
+});
+var P1=FANS.map(function(f,i){
+  return pose(ROW_X[i],ROW_Y[i]+CENT,0,ROW_X[i],ROW_Y[i]+5,1,1);
+});
+var FRONT_OP=[0.55,0.75,1,1];
+var P2=FANS.map(function(f,i){
+  var dy=(i===3)?16:-5, dx=(i===3)?-6:0;
+  return pose(ROW_X[i]+dx,ROW_Y[i]+CENT+dy,0,ROW_X[i]+dx,ROW_Y[i]+dy+5,FRONT_OP[i],FRONT_OP[i]);
+});
+var P3=FANS.map(function(){
+  return pose(180,145+CENT,0,180,150,0.45,0);
+});
+function lerp(a,b,k){
+  var o={};
+  for(var key in a) o[key]=a[key]+(b[key]-a[key])*k;
+  return o;
+}
+function smooth(k){ return k*k*(3-2*k); }
+function posesAt(t){
+  var from,to,k;
+  if(t<0.35){ from=P0; to=P1; k=smooth(t/0.35); }
+  else if(t<0.55){ from=P1; to=P2; k=smooth((t-0.35)/0.20); }
+  else if(t<0.65){ from=P2; to=P2; k=0; }
+  else { from=P2; to=P3; k=smooth((t-0.65)/0.35); }
+  return FANS.map(function(f,i){ return lerp(from[i],to[i],k); });
+}
+var caption=document.getElementById('fan-caption');
+var steps=document.querySelectorAll('#fan-steps span');
+var slider=document.getElementById('fan-slider');
+var playBtn=document.getElementById('fan-play');
+var CAPTIONS=[
+ [0.05,'4つの扇が輪になっています。見守る・共感・つながる・ひとつ。'],
+ [0.35,'輪がほどけて、扇が並びます。'],
+ [0.65,'黄色い「ひとつ」の扇が前に出ると、一番長く見えませんか？'],
+ [0.93,'では、重ねてみましょう。'],
+ [2,'ぴったり重なりました。4つとも、同じ長さです。']
+];
+var curT=0, curCaption=-1, curStep=-1;
+function render(t){
+  curT=Math.max(0,Math.min(1,t));
+  var poses=posesAt(curT);
+  poses.forEach(function(p,i){
+    els[i].g.setAttribute('transform','translate('+p.cx.toFixed(1)+','+p.cy.toFixed(1)+') rotate('+p.rot.toFixed(1)+')');
+    els[i].path.setAttribute('fill-opacity',p.fillOp.toFixed(2));
+    els[i].path.setAttribute('stroke-opacity',Math.max(p.fillOp,curT>0.9?0.9:0).toFixed(2));
+    /* 上辺は扇が薄くなっても比べられるよう、はっきり残す */
+    var topOp=Math.max(p.fillOp,0.9).toFixed(2);
+    els[i].top.setAttribute('stroke-opacity',topOp);
+    els[i].topUnder.setAttribute('stroke-opacity',topOp);
+    els[i].label.setAttribute('x',p.lx.toFixed(1));
+    els[i].label.setAttribute('y',p.ly.toFixed(1));
+    els[i].label.setAttribute('opacity',p.labelOp.toFixed(2));
+  });
+  els[3].g.style.filter=(curT>0.4&&curT<0.68)?'drop-shadow(0 5px 6px rgba(59,46,90,.45))':'';
+  guide.setAttribute('opacity',(Math.max(0,1-curT/0.3)*0.55).toFixed(2));
+  slider.value=Math.round(curT*1000);
+  var ci=0;
+  while(ci<CAPTIONS.length-1 && curT>=CAPTIONS[ci][0]) ci++;
+  if(ci!==curCaption){ curCaption=ci; caption.textContent=CAPTIONS[ci][1]; }
+  var si=curT<0.35?0:(curT<0.65?1:2);
+  if(si!==curStep){
+    curStep=si;
+    steps.forEach(function(s,i){ s.classList.toggle('on',i===si); });
+  }
+}
+/* 自動再生：15秒ほど。輪で少し待ち、ほどけ、長く見える姿で待ち、重ねて終わる */
+var KEYS=[[0,0],[2,0],[6,0.35],[8,0.55],[11,0.55],[13.5,1],[15,1]];
+function tAtTime(sec){
+  for(var i=1;i<KEYS.length;i++){
+    if(sec<=KEYS[i][0]){
+      var a=KEYS[i-1],b=KEYS[i];
+      if(b[0]===a[0]) return b[1];
+      return a[1]+(b[1]-a[1])*smooth((sec-a[0])/(b[0]-a[0]));
+    }
+  }
+  return 1;
+}
+function timeForT(t){
+  for(var s=0;s<=15;s+=0.02){ if(tAtTime(s)>=t) return s; }
+  return 15;
+}
+var playing=false, rafId=null, playStart=0, playOffset=0;
+function stopPlay(){
+  playing=false;
+  if(rafId) cancelAnimationFrame(rafId);
+  rafId=null;
+  playBtn.textContent='▶ 自動で見る（15秒ほど）';
+}
+function startPlay(){
+  if(curT>=0.99) render(0);
+  playOffset=timeForT(curT);
+  playStart=performance.now();
+  playing=true;
+  playBtn.textContent='❚❚ 止める';
+  function frame(now){
+    if(!playing) return;
+    var sec=playOffset+(now-playStart)/1000;
+    if(sec>=15){ render(1); stopPlay(); return; }
+    render(tAtTime(sec));
+    rafId=requestAnimationFrame(frame);
+  }
+  rafId=requestAnimationFrame(frame);
+}
+playBtn.addEventListener('click',function(){ playing?stopPlay():startPlay(); });
+document.getElementById('fan-reset').addEventListener('click',function(){
+  stopPlay(); render(0);
+});
+slider.addEventListener('input',function(){
+  stopPlay();
+  render(slider.value/1000);
+});
+/* 画面を左右になぞって動かす */
+var stage=document.getElementById('fan-stage');
+var drag=null;
+stage.addEventListener('pointerdown',function(e){
+  stopPlay();
+  drag={x:e.clientX,t:curT,w:stage.getBoundingClientRect().width||320};
+  try{ stage.setPointerCapture(e.pointerId); }catch(err){}
+});
+stage.addEventListener('pointermove',function(e){
+  if(!drag) return;
+  render(drag.t+(e.clientX-drag.x)/drag.w*1.15);
+});
+function endDrag(){ drag=null; }
+stage.addEventListener('pointerup',endDrag);
+stage.addEventListener('pointercancel',endDrag);
+render(0);
+/* 画面に入ったら一度だけ自動で見せる（動きを減らす設定ではしない） */
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduced && 'IntersectionObserver' in window){
+  var seen=false;
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting && !seen){
+        seen=true; io.disconnect();
+        if(curT===0 && !playing) startPlay();
+      }
+    });
+  },{threshold:0.45});
+  io.observe(document.getElementById('fan-exp'));
 }
 })();
 </script>
